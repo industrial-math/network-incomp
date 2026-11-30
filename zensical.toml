@@ -4,7 +4,7 @@
 [project]
 site_name = "network-incomp"
 site_description = "network-incomp"
-site_url = "https://industrial-math.github.io/network-incomp/"
+site_url = "https://www.industrial-mathematics.org/network-incomp/"
 repo_url = "https://github.com/industrial-math/network-incomp"
 repo_name = "industrial-math/network-incomp"
 nav = [
