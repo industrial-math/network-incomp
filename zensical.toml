@@ -4,9 +4,9 @@
 [project]
 site_name = "network-incomp"
 site_description = "network-incomp"
-site_url = "https://industrial-mathematics-group.github.io/network-incomp/"
-repo_url = "https://github.com/industrial-mathematics-group/network-incomp"
-repo_name = "industrial-mathematics-group/network-incomp"
+site_url = "https://industrial-math.github.io/network-incomp/"
+repo_url = "https://github.com/industrial-math/network-incomp"
+repo_name = "industrial-math/network-incomp"
 nav = [
   { "network-incomp" = "index.md" },
 ]
