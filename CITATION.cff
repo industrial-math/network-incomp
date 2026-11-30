@@ -1,0 +1,10 @@
+# How to cite this repository: https://citation-file-format.github.io
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "network-incomp"
+authors:
+  - family-names: "Neifeld"
+    given-names: "Simone"
+    orcid: "https://orcid.org/0009-0006-4347-7003"
+repository-code: "https://github.com/industrial-mathematics-group/network-incomp"
