@@ -1,8 +1,8 @@
-function out = global_netnondc_hf(example, tau, t_end, nx_inner, nv)
+function global_netnondc_hf(example, tau, t_end, nx_inner, nv)
 % This code was written by Simone Neifeld. AI was used to improve effiency and write doumentation and comments for the code.
 %GLOBAL_NETNONDC_HF  Diffusion limit of a linear kinetic model on a network.
 %
-%   GLOBAL_NETNONDC_HF(example, tau, t_end, nx_inner, nv, save_data) solves the
+%   GLOBAL_NETNONDC_HF(example, tau, t_end, nx_inner, nv) solves the
 %   convection-diffusion equation for z = p - a^2*rho on every edge of a
 %   network. Edges are coupled at the nodes by optimized Robin transmission
 %   conditions and solved with a Schwarz domain-decomposition iteration.
@@ -234,12 +234,12 @@ end
 
 % Constant terms of the nodal coupling conditions
 C = zeros(nN, 1);
-Cij = zeros(3, 3, nN);
+Cij = cell(nN, 1);   % one n-by-n matrix per node (n = number of attached edges)
 for iN = 1:nN
     sign_uI = N{iN}.sign .* uI(1, N{iN}.iE);
     pI_val  = pI(1, N{iN}.iE);
     C(iN, 1) = 2 * pI_val * sign_uI';
-    Cij(:,:,iN) = 3 * (sign_uI' - sign_uI) + delta_2 * (pI_val' - pI_val);
+    Cij{iN} = 3 * (sign_uI' - sign_uI) + delta_2 * (pI_val' - pI_val);
 end
 
 %% Time loop
@@ -258,6 +258,7 @@ for n = 1:round(t_end/dt_incomp)
                 IE = N{iN}.iE(ie);
                 rhs(inner, IE) = z_old(inner, IE) / dt_incomp;
                 index = setdiff(1:length(N{iN}.iE), ie);   % neighbouring edges at this node
+                n_nb  = numel(index);                      % their number (2 at a junction of 3 edges)
 
                 % Keep Dirichlet value at the exterior end
                 if N{iN}.ad(ie) == 0
@@ -278,10 +279,10 @@ for n = 1:round(t_end/dt_incomp)
                 lin0 = col_idx0 + (iE_idx - 1) * nx;
                 lin1 = col_idx1 + (iE_idx - 1) * nx;
 
-                s0 = tau/dx + alpha_opt(IE, iN)*delta_2/4 + sign_idx .* uI(1, iE_idx)/2;
-                s1 = -tau/dx + alpha_opt(IE, iN)*delta_2/4 + sign_idx .* uI(1, iE_idx)/2;
+                s0 = tau/dx + alpha_opt(IE, iN)*delta_2/(2*n_nb) + sign_idx .* uI(1, iE_idx)/2;
+                s1 = -tau/dx + alpha_opt(IE, iN)*delta_2/(2*n_nb) + sign_idx .* uI(1, iE_idx)/2;
 
-                boundary_term = s0 * z(lin0)' + s1 * z(lin1)' + alpha_opt(IE, iN) * sum(Cij(ie, :, iN))/2 + C(iN, 1);
+                boundary_term = s0 * z(lin0)' + s1 * z(lin1)' + alpha_opt(IE, iN) * sum(Cij{iN}(ie, :))/n_nb + C(iN, 1);
 
                 if N{iN}.sign(ie) < 0
                     rhs(end, IE) = boundary_term;
@@ -326,7 +327,7 @@ for ie = 1:n
     idx = setdiff(1:n, ie);
     kj = kappa(sub2ind(size(kappa), N{iN}.iE(idx), 1 + (N{iN}.sign(idx) < 0)));
     ki = kappa(IE, 1 + (s < 0));
-    num = tau*(1 - kj)/dx + (al(ie)*delta_2/4 + N{iN}.sign(idx) .* uI(1, N{iN}.iE(idx))/2) .* (1 + kj);
+    num = tau*(1 - kj)/dx + (al(ie)*delta_2/(2*(n-1)) + N{iN}.sign(idx) .* uI(1, N{iN}.iE(idx))/2) .* (1 + kj);
     Mi(ie, idx) = num / (tau*(ki - 1)/dx + (al(ie)*delta_2/2 - s*uI(1, IE)/2) * (1 + ki));
 end
 rho = max(abs(eig(Mi)));
