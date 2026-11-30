@@ -1,8 +1,8 @@
-function out = global_netnondc_hf(example, tau, t_end, nx_inner, nv)
+function global_netnondc_hf(example, tau, t_end, nx_inner, nv)
 % This code was written by Simone Neifeld. AI was used to improve effiency and write doumentation and comments for the code.
 %GLOBAL_NETNONDC_HF  Diffusion limit of a linear kinetic model on a network.
 %
-%   GLOBAL_NETNONDC_HF(example, tau, t_end, nx_inner, nv, save_data) solves the
+%   GLOBAL_NETNONDC_HF(example, tau, t_end, nx_inner, nv) solves the
 %   convection-diffusion equation for z = p - a^2*rho on every edge of a
 %   network. Edges are coupled at the nodes by optimized Robin transmission
 %   conditions and solved with a Schwarz domain-decomposition iteration.
@@ -11,6 +11,8 @@ function out = global_netnondc_hf(example, tau, t_end, nx_inner, nv)
 %
 %   Inputs:
 %     example  - ID of the network topology (see setup_network_topology)
+%                 Only example > 0 is supported (junctions of three edges);
+%                 example 0 has its own solver.
 %     tau      - diffusion coefficient
 %     t_end    - final time
 %     nx_inner - number of inner grid cells per edge (edges are [0,1])
