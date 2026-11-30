@@ -1,0 +1,18 @@
+name: REUSE
+
+# Checks that every file has copyright and licence information (REUSE.toml, SPDX headers, LICENSES/).
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reuse:
+    uses: industrial-mathematics-group/.github/.github/workflows/reuse.yml@main
+    # with:
+    #   runs-on: private-runner   # a self-hosted runner (private repositories, see SETUP.md)
