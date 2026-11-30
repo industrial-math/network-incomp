@@ -11,19 +11,20 @@ arguments
 end
 switch example
     case 0
-        % Two edges, both starting at the node (sign +1), full transmission.
-        % Unknowns: [S1 S2 q1 q2 rho1 rho2]. The boundary rows are the
-        % Maxwellian rows of the general case (sign > 0), g = [u1; p1].
-        del1 = 4/(3*sqrt(2*pi));
+        del1 = 4/(sqrt(2*pi));
+        alpha = (5*pi - 16) / (sqrt(2*pi) * (pi - 3));
+        beta = (3*pi - 10) / (pi - 3);
+        gamma = (3*pi - 8) / (sqrt(2*pi) * (pi - 3));
+        lambda = sqrt(alpha + 2*gamma) / (nthroot(2*pi, 4) * alpha);
 
         % Block matrix A for global linear system
-        b = zeros(nE * 3, 1);
+        b = zeros(nE * 4, 1);
 
-        A = [(-1/(2*sqrt(2*pi))) 0 1/2 0 (-1/(2*sqrt(2*pi))) 0; 1/2 0 (-2/sqrt(2*pi)) 0 0 0; ...
-            0 (-1/(2*sqrt(2*pi))) 0 1/2 0 (-1/(2*sqrt(2*pi))); 0 1/2 0 (-2/sqrt(2*pi)) 0 0; ...
-            0 0 1 1 0 0; 1 -1 del1 del1 0 0];
-        b(1:2,1) = g(:,1);
-        b(3:4,1) = g(:,2);
+        A = [0 0 (-1/sqrt(2*pi)) 0 1/2 0 (((gamma*beta - alpha)/(alpha*gamma) - lambda)/2) 0; (-1/(2*sqrt(2*pi))) 0 1/2 0  (-1/(2*sqrt(2*pi))) 0 -1/2 0; 1/2 0 (-2/sqrt(2*pi)) 0 0 0 -lambda*alpha/(2*gamma) 0; ...
+            0 0 0 (-1/sqrt(2*pi)) 0 1/2 0 (((gamma*beta - alpha)/(alpha*gamma) - lambda)/2); 0 (-1/(2*sqrt(2*pi))) 0 1/2 0  (-1/(2*sqrt(2*pi))) 0 -1/2 ; 0 1/2 0 (-2/sqrt(2*pi)) 0 0 0 -lambda*alpha/(2*gamma);...
+            0 0 1 1 0 0 0 0 ; 1 -1 del1 del1 0 0 0 0];
+        b(1:3,1) = g(:,1);
+        b(4:6,1) = g(:,2);
 
         % Solve linear system
         m = linsolve(A, b);
