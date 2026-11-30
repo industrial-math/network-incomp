@@ -23,3 +23,10 @@ AI-Generation = "G0"
 Human-Review = "H2"
 AI-Review = "A0"
 Reviewed-by = ["Simone Neifeld"]
+
+[[annotations]]
+path = "scr/setup_network_topology.m"
+AI-Generation = "G0"
+Human-Review = "H2"
+AI-Review = "A0"
+Reviewed-by = ["Simone Neifeld"]
