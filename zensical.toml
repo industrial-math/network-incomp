@@ -9,6 +9,37 @@ repo_url = "https://github.com/industrial-math/network-incomp"
 repo_name = "industrial-math/network-incomp"
 nav = [
   { "network-incomp" = "index.md" },
+  { "Getting started" = [
+    "getting-started/index.md",
+    "getting-started/first-run.md",
+  ] },
+  { "Concepts" = [
+    "concepts/index.md",
+    "concepts/network-topology.md",
+    "concepts/coupling-conditions.md",
+    "concepts/domain-decomposition.md",
+    "concepts/kinetic-solver.md",
+  ] },
+  { "Usage" = [
+    "usage/index.md",
+    "usage/kinetic-net-non.md",
+    "usage/global-netnondc-hf.md",
+    "usage/global-netnondc-m.md",
+  ] },
+  { "Reference" = [
+    "reference/examples.md",
+    "reference/output-files.md",
+    "reference/functions.md",
+  ] },
+  { "Extending" = [
+    "extending/add-network.md",
+  ] },
+  { "Troubleshooting" = [
+    "troubleshooting.md",
+  ] },
+  { "About" = [
+    "about/contributing.md",
+  ] },
 ]
 
 [project.theme]
