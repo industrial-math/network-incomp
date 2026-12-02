@@ -1,5 +1,4 @@
 function [p, u, rho] = couplinghf(example, g, nE, nN, N)
-% This code is written without any help of AI
 % Computes coupling conditions at network nodes.
 % Solves a linear system based on half-moment approximation and kinetic coupling conditions
 arguments
