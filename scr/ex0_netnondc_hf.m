@@ -1,150 +1,160 @@
 function ex0_netnondc_hf(tau, t_end, nx_inner, nv)
+% This code was written by Simone Neifeld. AI was used to fix errors and write documentation and comments for the code.
+%EX0_NETNONDC_HF  Diffusion limit of a linear kinetic model for example 0.
+%
+%   EX0_NETNONDC_HF(tau, t_end, nx_inner, nv) solves the convection-diffusion
+%   equation z_t + u*z_x = tau*z_xx for z = p - a^2*rho on the two edges of
+%   example 0 (one node, both edges start there, full transmission). The
+%   edges are coupled at the node by optimized Robin transmission conditions
+%   and solved with a Schwarz domain-decomposition iteration, as in
+%   global_netnondc_hf. Coupling data at the node is obtained from
+%   half-range velocity moments of the kinetic boundary distributions.
+%
+%   With full transmission the node is invisible: the two edges form one
+%   interval, so rho and the flux of z are continuous at the node. The
+%   result therefore equals the solution of the same scheme on [-1, 1].
+%
+%   Inputs:
+%     tau      - diffusion coefficient
+%     t_end    - final time
+%     nx_inner - number of inner grid cells per edge (edges are [0,1])
+%     nv       - number of velocity cells on [-8, 8] (default: 500)
+%
+%   Output:
+%     The results are saved to Data/non_hfex0<...>.mat.
+%
+%   Dependencies: setup_network_topology.m, couplinghf.m
+
 arguments
     tau (1, 1) double
     t_end (1, 1) double
     nx_inner (1, 1) double
-    nv (1,1) double = 500       % Default value for velocity nodes
+    nv (1,1) double = 500
 end
 
-% Global constants
+%% Initialization & Setup
 example = 0;
-delta_2 = sqrt(2*pi)/(2* (pi -2));
-a = sqrt(3);
+delta_2 = sqrt(2*pi)/(2*(pi - 2));   % constant in the Robin transmission conditions
+a = sqrt(3);                         % sound speed
 [nE, nN, N, pB, uB, rhoB] = setup_network_topology(example);
+% N{iN}.iE   : edges attached to node iN
+% N{iN}.sign : -1 if the edge ends at the node (x = 1), +1 if it starts there (x = 0)
+% N{iN}.ad   : 0 for exterior (boundary) edges, > 0 for inner edges
+assert(nN == 1 && nE == 2, 'ex0_netnondc_hf: example 0 must have one node with two edges.');
 
-% Spatial discretization
+% Spatial discretization (one ghost cell at each edge end)
 x_L = 0;
 x_R = 1;
-nbc = 1; % Number of ghost cells
+nbc = 1;
 nx = nx_inner + 2*nbc;
 dx = (x_R - x_L) / nx_inner;
 inner = nbc+1 : nx_inner+nbc;
 
-% Velocity space discretization & Maxwellian equilibrium distribution
+% Velocity grid and Maxwellian
 v_min = -8;
 v_max = 8;
 dv = (v_max - v_min) / nv;
 v = v_min + dv/2 : dv : v_max - dv/2;
 M = (1/sqrt(2*pi)) * exp(-v.^2 / 2);
 
-%% Initial and boundary conditions
+% Initial and boundary states (one value per edge)
 p0 = ones(1, nE);
 u0 = zeros(1, nE);
 rho0 = ones(1, nE);
 
-rho_i = repmat(rho0, nv,1)';
-u_i = repmat(u0, nv,1)';
-p_i = repmat(p0, nv,1)';
+rho_bc_L_mac = rho0; u_bc_L_mac = u0; p_bc_L_mac = p0;
+rho_bc_R_mac = rhoB; u_bc_R_mac = uB; p_bc_R_mac = pB;
 
-% Prepare matrices for boundary values
-rho_bc_R = repmat(rhoB, nv, 1)';
-rho_bc_L = repmat(rho0, nv, 1)';
-u_bc_R = repmat(uB, nv, 1)';
-u_bc_L = repmat(u0, nv, 1)';
-p_bc_R = repmat(pB, nv, 1)';
-p_bc_L = repmat(p0, nv, 1)';
-
-% Assignment of boundary values to network edges
+% Assign macroscopic boundary values depending on edge orientation
 for iN = 1:nN
     for ie = 1:length(N{iN}.iE)
         IE = N{iN}.iE(ie);
         aD = N{iN}.ad(ie);
-
-        if (N{iN}.sign(ie) < 0)
-            if aD > 0
-                rho_bc_R(IE, :) = ones(1, nv) * rho0(IE);
-                u_bc_R(IE, :)   = ones(1, nv) * u0(IE);
-                p_bc_R(IE, :)   = ones(1, nv) * p0(IE);
-            else
-                rho_bc_L(IE, :) = ones(1, nv) * rhoB(IE);
-                u_bc_L(IE, :)   = ones(1, nv) * uB(IE);
-                p_bc_L(IE, :)   = ones(1, nv) * pB(IE);
-
-                rho_bc_R(IE, :) = ones(1, nv) * rho0(IE);
-                u_bc_R(IE, :)   = ones(1, nv) * u0(IE);
-                p_bc_R(IE, :)   = ones(1, nv) * p0(IE);
+        if N{iN}.sign(ie) < 0
+            rho_bc_R_mac(IE) = rho0(IE);
+            u_bc_R_mac(IE)   = u0(IE);
+            p_bc_R_mac(IE)   = p0(IE);
+            if aD <= 0
+                rho_bc_L_mac(IE) = rhoB(IE);
+                u_bc_L_mac(IE)   = uB(IE);
+                p_bc_L_mac(IE)   = pB(IE);
             end
         end
     end
 end
 
-% Compute kinetic distribution functions at left and right boundaries
-BC_R = zeros(nE, nv);
-BC_L = zeros(nE, nv);
-initial = zeros(nE,nv);
-for iE = 1:nE
-    BC_R(iE,:) = (rho_bc_R(iE,:) + v.*u_bc_R(iE,:) + 0.5*(v.^2 - 1).*(p_bc_R(iE,:) - rho_bc_R(iE,:))) .* M;
-    BC_L(iE,:) = (rho_bc_L(iE,:) + v.*u_bc_L(iE,:) + 0.5*(v.^2 - 1).*(p_bc_L(iE,:) - rho_bc_L(iE,:))) .* M;
-    initial(iE , :)=(rho_i(iE,:)+v.*u_i(iE,:)+0.5*(v.^2-1.).*(p_i(iE,:)-rho_i(iE,:))).*M;
-end
+% Linearized kinetic distributions (rows: edges, columns: velocities)
+BC_R = (rho_bc_R_mac' + v.*u_bc_R_mac' + 0.5*(v.^2 - 1).*(p_bc_R_mac' - rho_bc_R_mac')) .* M;
+BC_L = (rho_bc_L_mac' + v.*u_bc_L_mac' + 0.5*(v.^2 - 1).*(p_bc_L_mac' - rho_bc_L_mac')) .* M;
+initial = (rho0' + v.*u0' + 0.5*(v.^2 - 1).*(p0' - rho0')) .* M;
 
-% Separation into positive (vp) and negative (vm) velocities
-vm = v < 0;
-vp = v > 0;
-Vp = diag(v(vp));
-Vm = diag(v(vm));
+vm = v < 0; vp = v > 0;
+v_vm = v(vm); v_vp = v(vp);
 
-rho1 = zeros(1, nE);
-u1   = zeros(1, nE);
-p1   = zeros(1, nE);
+% Half-range moments (0th, 1st, 2nd) of the distribution entering each edge
+% from its exterior end
+rho1 = zeros(1, nE); u1 = zeros(1, nE); p1 = zeros(1, nE);
 
-% Numerical integration over velocity space
 for iN = 1:nN
     for ie = 1:length(N{iN}.iE)
         IE = N{iN}.iE(ie);
         if N{iN}.sign(ie) < 0
             rho1(IE) = sum(BC_L(IE, vp)) * dv;
-            u1(IE)   = sum(BC_L(IE, vp) * Vp) * dv;
-            p1(IE)   = sum(BC_L(IE, vp) * Vp^2) * dv;
+            u1(IE)   = sum(BC_L(IE, vp) .* v_vp) * dv;
+            p1(IE)   = sum(BC_L(IE, vp) .* (v_vp.^2)) * dv;
         else
             rho1(IE) = sum(BC_R(IE, vm)) * dv;
-            u1(IE)   = sum(BC_R(IE, vm) * Vm) * dv;
-            p1(IE)   = sum(BC_R(IE, vm) * Vm^2) * dv;
+            u1(IE)   = sum(BC_R(IE, vm) .* v_vm) * dv;
+            p1(IE)   = sum(BC_R(IE, vm) .* (v_vm.^2)) * dv;
         end
     end
 end
 
-rhoI = zeros(nx,nE);
-f = zeros(nx,nv,nE);
+
+%% Initial density (inner cells from the initial state, ghost cells from the BCs)
+rhoI = zeros(nx, nE);
+rhoI_initial = sum(initial, 2)' * dv;
+rhoI_BC_L = sum(BC_L, 2)' * dv;
+rhoI_BC_R = sum(BC_R, 2)' * dv;
+
 for iE = 1:nE
-     f(:,:,iE) = ones(nx, 1) * (BC_L(iE,:) + BC_R(iE,:)) / 2;
-     f(1, :,iE) = BC_L(iE, :);
-     f(end, :, iE) = BC_R(iE, :);
-     rhoI(:,iE) = sum(f(:, :, iE), 2) * dv;
+    rhoI(:, iE)   = rhoI_initial(iE);
+    rhoI(1, iE)   = rhoI_BC_L(iE);
+    rhoI(end, iE) = rhoI_BC_R(iE);
 end
 
-% Compute boundary values at node points (coupling and half-moment approximation)
+% Node coupling conditions -> constant pressure and velocity per edge
+% (example 0: p_coup(1) = p_coup(2) and u_coup(1) = -u_coup(2))
 g = [rho1; u1; p1];
 [p_coup, u_coup, rho_coup] = couplinghf(example, g, nE, nN, N);
 
 pI = repmat(p_coup, nx, 1);
 uI = repmat(u_coup, nx, 1);
-z(:, :) = pI(:, :) - a^2 * rhoI(:, :);
+z = pI - a^2 * rhoI;
 
-
+% Dirichlet values for z at the exterior edge ends
 for iN = 1:nN
     for ie = 1:length(N{iN}.iE)
         IE = N{iN}.iE(ie);
         aD = N{iN}.ad(ie);
-        if (N{iN}.sign(ie) < 0) && (aD == 0)
-            z(1, IE) = pI(1, IE) - a^2 * rho_coup(IE);
-        elseif (N{iN}.sign(ie) > 0) && (aD == 0)
-            z(end, IE) = pI(end, IE) - a^2 * rho_coup(IE);
+        if aD == 0
+            if N{iN}.sign(ie) < 0
+                z(1, IE) = pI(1, IE) - a^2 * rho_coup(IE);
+            elseif N{iN}.sign(ie) > 0
+                z(end, IE) = pI(end, IE) - a^2 * rho_coup(IE);
+            end
         end
     end
 end
 
-%% Preparation for the diffusion equation
-time_incomp = 0;
+
+%% Transmission factors of the discrete scheme and optimal Robin parameters
 dt_incomp = dx;
+root = zeros(2, nE);        % roots of the characteristic equation per edge
+kappa = zeros(nE, 2);       % transmission factors (col 1: x = 0, col 2: x = 1)
+alpha_opt = zeros(nE, nN);  % Robin parameters (edge, node)
 
-root = zeros(2, nE);        % roots of inner domain (error)
-kappa = zeros(nE, 2);       % transmission factors
-alpha_opt = zeros(nE, nN);  % optimal alphas in Robin-Robin-condition
-
-
-% Compute roots and transmission factors
-for iN= 1:nN
+for iN = 1:nN
     for ie = 1:length(N{iN}.iE)
         IE = N{iN}.iE(ie);
         u_val = uI(1, IE);
@@ -152,73 +162,154 @@ for iN= 1:nN
 
         root(1, IE) = ((dx^2/dt_incomp + 2*tau) - (dx/dt_incomp) * term_sqrt) / (2*tau - u_val*dx);
         root(2, IE) = ((dx^2/dt_incomp + 2*tau) + (dx/dt_incomp) * term_sqrt) / (2*tau - u_val*dx);
-        if N{iN}.ad(ie) ==0
-            if N{iN}.sign(ie)<0
-                kappa(IE, 2) = (root(2, IE) * root(1, IE)^nx - root(1, IE) * root(2, IE)^nx) / (root(1, IE)^nx - root(2, IE)^nx);
+
+        % Exterior edges: ratio z(inner cell)/z(ghost cell) at the node end of
+        % the error equation with homogeneous Dirichlet condition at the
+        % other end. Written with q = (r1/r2)^nx, |q| < 1, to avoid overflow.
+        if N{iN}.ad(ie) == 0
+            r1 = root(1, IE);  r2 = root(2, IE);
+            if N{iN}.sign(ie) < 0
+                q = (r1/r2)^(nx-1) * (1+r2)/(1+r1);
+                kappa(IE, 2) = (1 - q) / (r2 - q*r1);
             else
-                kappa(IE, 1) = (root(2, IE) * root(1, IE)^nx - root(1, IE) * root(2, IE)^nx) / (root(1, IE)^nx - root(2, IE)^nx);
+                q = (r1/r2)^nx;
+                kappa(IE, 1) = (r2*q - r1) / (q - 1);
             end
         end
     end
 end
-alpha_opt(1,1)= 2*tau*(kappa(2,1)-1)/((kappa(2,1)+1)*delta_2*dx) + uI(1,2)/delta_2 ; 
-alpha_opt(2,1) = 2*tau*(kappa(1,1)- 1)/((kappa(1,1)+1)*delta_2*dx) + uI(1,1)/delta_2 ;
 
-
-
-
-% Tridiagonal matrices for implicit solver (diffusion operator)
-zeta = tau / dx^2;
-tri = zeros(nx, nx, nE);
-for IE = 1:nE
-    u_val = uI(1, IE)/(dx*2);
-    tri(:,:,IE) = eye(nx);
-    tri(inner, inner,IE) = full(spdiags([(-zeta- u_val) (1/dt_incomp + 2 * zeta) (-zeta + u_val)], -1:1, nx_inner, nx_inner));
-    tri(1+nbc, 1,IE) = -zeta - u_val; tri(end- nbc, end,IE) = -zeta + u_val;
+% Two edges: choosing alpha_i such that the Robin data of the neighbouring
+% edge j carries no error (zero numerator in the transmission factor) makes
+% the Schwarz iteration converge in two steps.
+for iN = 1:nN
+    for ie = 1:2
+        IE = N{iN}.iE(ie);
+        jE = N{iN}.iE(3 - ie);   s_j = N{iN}.sign(3 - ie);
+        k_j = kappa(jE, 1 + (s_j < 0));
+        alpha_opt(IE, iN) = (2*tau*(k_j - 1)/((k_j + 1)*dx) - s_j*uI(1, jE)) / delta_2;
+    end
 end
 
+
+%% System matrices (implicit Euler, central differences), factorized once
+zeta = tau / dx^2;
+tri_cells = cell(nE, 1);
+tri_dec   = cell(nE, 1);
+
+for IE = 1:nE
+    u_val = uI(1, IE) / (dx*2);
+
+    main_diag = (1/dt_incomp + 2 * zeta) * ones(nx_inner, 1);
+    sub_diag  = (-zeta - u_val) * ones(nx_inner, 1);
+    sup_diag  = (-zeta + u_val) * ones(nx_inner, 1);
+
+    T = speye(nx);   % ghost rows default to identity (Dirichlet)
+    T(inner, inner) = spdiags([sub_diag, main_diag, sup_diag], -1:1, nx_inner, nx_inner);
+    T(1+nbc, 1)     = -zeta - u_val;
+    T(end-nbc, end) = -zeta + u_val;
+    tri_cells{IE}   = T;
+end
+
+% Replace ghost rows at node-attached ends by the Robin conditions
+% (same convention as global_netnondc_hf: flux s*(tau*z_x - u*z) + alpha*delta_2*z)
 for iN = 1:nN
     for ie = 1:length(N{iN}.iE)
         IE = N{iN}.iE(ie);
         u_val = uI(1, IE) / 2;
         term_alpha = alpha_opt(IE, iN) * delta_2 / 2;
-
         if N{iN}.sign(ie) < 0
-            tri(end, end, IE)   = term_alpha - u_val - tau/dx;
-            tri(end, end-1, IE) = tau/dx + term_alpha - u_val;
+            tri_cells{IE}(end, end)   = term_alpha + u_val - tau/dx;
+            tri_cells{IE}(end, end-1) = tau/dx + term_alpha + u_val;
         else
-            tri(1, 1, IE) = term_alpha + u_val - tau/dx;
-            tri(1, 2, IE) = tau/dx + term_alpha + u_val;
+            tri_cells{IE}(1, 1) = term_alpha - u_val - tau/dx;
+            tri_cells{IE}(1, 2) = tau/dx + term_alpha - u_val;
         end
     end
 end
 
+for IE = 1:nE
+    tri_dec{IE} = decomposition(tri_cells{IE});
+end
 
-%% Solving time-dependent diffusion equation
-while (time_incomp < t_end)
-    dt_incomp = dx;
+% Constant terms of the nodal coupling conditions. With full transmission
+% rho is continuous at the node, i.e. z_i - z_j = p_i - p_j. The velocity
+% term 3*(s_i*u_i - s_j*u_j) of the junction solvers is left out: here
+% s_i*u_i = -s_j*u_j, so it would put a jump into rho.
+C = zeros(nN, 1);
+Cij = zeros(nE, nE, nN);
+for iN = 1:nN
+    sign_uI = N{iN}.sign .* uI(1, N{iN}.iE);
+    pI_val  = pI(1, N{iN}.iE);
+    C(iN, 1) = 2 * pI_val * sign_uI';            % vanishes for example 0
+    Cij(:,:,iN) = delta_2 * (pI_val' - pI_val);
+end
+
+%% Time loop
+nt = round(t_end/dt_incomp);
+schwarz_its = zeros(1, nt);
+for n = 1:nt
     i = 0;
-    z_old = z(inner, :);
+    z_old = z;
 
-    % Iterarion with Schwarz domain-decomposition
-    while i < 10
+    % Schwarz iteration: until convergence, at most 100 iterations
+    dz = inf;
+    while i < 100 && dz > 1e-12 * max(1, max(abs(z(:))))
+        z_prev = z;
+        rhs = zeros(nx, nE);
+        for iN = 1:nN
+            for ie = 1:length(N{iN}.iE)
+                IE = N{iN}.iE(ie);
+                rhs(inner, IE) = z_old(inner, IE) / dt_incomp;
+                je = 3 - ie;                     % the other edge at this node
+                jE = N{iN}.iE(je);  s_j = N{iN}.sign(je);
 
-        bL = zeros(nx,1); bL(inner)= z_old(:,1)/dt_incomp ; bL(end) = z(end, 1); bL(1) = (alpha_opt(1,1)*delta_2/2 - uI(1,2)/2 + tau/dx)*z(1,2) + (alpha_opt(1,1)*delta_2/2 - uI(1,2)/2 -tau/dx)*z(2,2) - 2*(uI(1,1)*pI(1,1) + uI(1,2)*pI(1,2)) + alpha_opt(1,1)*delta_2 * pI(1,1)- alpha_opt(1,1)*delta_2 * pI(1,2) + alpha_opt(1,1)*3*uI(1,1) + alpha_opt(1,1)*3*uI(1,2);
-        bR = zeros(nx,1);  bR(inner)= z_old(:,2)/dt_incomp ; bR(end) = z(end, 2); bR(1) = (alpha_opt(2,1)*delta_2/2 - uI(1,1)/2 + tau/dx)*z(1,1) + (alpha_opt(2,1)*delta_2/2 - uI(1,1)/2 -tau/dx)*z(2,1) - 2*(uI(1,1)*pI(1,1) + uI(1,2)*pI(1,2)) - alpha_opt(2,1)*delta_2 * pI(1,1) + alpha_opt(2,1)*delta_2 * pI(1,2) - alpha_opt(2,1)*3*uI(1,1) - alpha_opt(2,1)*3*uI(1,2);
-        z(:,1) = linsolve(tri(:,:,1), bL);
-        z(:,2) = linsolve(tri(:,:,2), bR);
+                % Keep Dirichlet value at the exterior end
+                if N{iN}.ad(ie) == 0
+                    if N{iN}.sign(ie) < 0
+                        rhs(1, IE) = z(1, IE);
+                    else
+                        rhs(end, IE) = z(end, IE);
+                    end
+                end
+
+                % Robin data from the other edge (previous iterate)
+                if s_j < 0
+                    z0 = z(end, jE);  z1 = z(end-1, jE);   % ghost cell, adjacent inner cell
+                else
+                    z0 = z(1, jE);    z1 = z(2, jE);
+                end
+                s0 =  tau/dx + alpha_opt(IE, iN)*delta_2/2 + s_j*uI(1, jE)/2;
+                s1 = -tau/dx + alpha_opt(IE, iN)*delta_2/2 + s_j*uI(1, jE)/2;
+
+                boundary_term = s0*z0 + s1*z1 + alpha_opt(IE, iN)*Cij(IE, jE, iN) + C(iN, 1);
+
+                if N{iN}.sign(ie) < 0
+                    rhs(end, IE) = boundary_term;
+                else
+                    rhs(1, IE) = boundary_term;
+                end
+            end
+        end
+
+        % Independent solves on both edges
+        for IE = 1:nE
+            z(:, IE) = tri_dec{IE} \ rhs(:, IE);
+        end
+        dz = max(abs(z(:) - z_prev(:)));
         i = i + 1;
     end
+    schwarz_its(n) = i;
+    if dz > 1e-8
+        warning('Schwarz iteration did not converge after %d iterations (change %.1e).', i, dz);
+    end
 
-    % Density update
+    % Recover density from z
     rhoI = (pI - z) / a^2;
-    time_incomp = time_incomp + dt_incomp;
-
-    fprintf('Time: %f\n', time_incomp);
-    %disp((z(1,:) + z(2,:)) / 2);
-    %disp((z(end,:) + z(end-1,:)) / 2);
 end
-dataname = "Data/non_hfex0"+ "t" + t_end +"tau" + tau+ "nx" + nx_inner+ "nv" + nv + ".mat";
+fprintf('Schwarz iterations per time step: min %d, max %d\n', min(schwarz_its), max(schwarz_its));
+
+% Save results
+dataname = "Data/non_hfex0" + "t" + t_end + "tau" + tau + "nx" + nx_inner + "nv" + nv + ".mat";
 save(dataname, "example", "tau", "t_end", "nx_inner", "nv", "rhoI", "uI", "pI", "z", "rhoB", "uB", "pB");
 end
-
