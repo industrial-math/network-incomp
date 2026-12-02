@@ -42,7 +42,7 @@ All arguments must be scalar doubles.
 | `nv` | Number of velocity cells on [-8, 8]. Optional, default `500`. The solver uses it only to compute the half-range moments and the initial density. |
 
 !!! warning "Example 0"
-    The header of `global_netnondc_m.m` states that example 0 (two edges) is not supported by this solver and has its own solver. Use `example` values 1 to 5.
+    The header of `global_netnondc_m.m` states that example 0 (two edges) is not supported by this solver and has its own solver, `ex0_netnondc_hf`. Use `example` values 1 to 5. See [Running the solvers](index.md).
 
 ## Differences from global_netnondc_hf
 

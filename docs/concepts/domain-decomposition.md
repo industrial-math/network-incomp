@@ -4,6 +4,8 @@ The macroscopic solvers `global_netnondc_hf` and `global_netnondc_m` advance the
 
 Both solvers use the same scheme. They differ only in the coupling function that provides the constant pressure and velocity per edge (`couplinghf` or `couplingm`, see [Coupling conditions](coupling-conditions.md)) and in the constant `delta_2`.
 
+`ex0_netnondc_hf` (`scr/ex0_netnondc_hf.m`) uses this scheme for example 0, the two-edge network. Its differences are listed in [Example 0 (`ex0_netnondc_hf`)](#example-0-ex0_netnondc_hf).
+
 ## What is solved on each edge
 
 The unknown on every edge is `z = p - a^2*rho` with `a = sqrt(3)`. Before the time loop, the coupling function returns one pressure value `pI` and one velocity value `uI` per edge. These values stay constant in space and time. Only `z` evolves, and after every time step the density is recovered as
@@ -174,6 +176,38 @@ flowchart TD
 - `dz` is the largest absolute change of `z` between two iterates.
 - The iteration stops when `dz <= 1e-12 * max(1, max(abs(z(:))))`, or after at most 100 iterations.
 - If `dz > 1e-8` after the loop, MATLAB prints the warning `Schwarz iteration did not converge after <i> iterations (change <dz>).` The time step is still completed. See [Troubleshooting](../troubleshooting.md).
+
+## Example 0 (`ex0_netnondc_hf`)
+
+`ex0_netnondc_hf(tau, t_end, nx_inner, nv)` applies the same discretization, Robin transmission conditions and Schwarz iteration to example 0: one node with two edges that both start there, with full transmission. It gets its coupling data from `couplinghf`. It differs from the scheme above in these points:
+
+| | `ex0_netnondc_hf` | `global_netnondc_hf` |
+|---|---|---|
+| `delta_2` | `sqrt(2*pi)/(2*(pi-2))` | `2.9155` |
+| Exterior `kappa` | written with `q`, a power of `r1/r2` with `\|q\| < 1`, to avoid overflow | written with powers of `root(1, IE)` and `root(2, IE)` |
+| Robin parameters | closed form, no sweeps | node-by-node `fminsearch` sweeps |
+| `s0`, `s1` | use `alpha*delta_2/2` | use `alpha*delta_2/4` |
+| Constant term of the Robin data | `alpha*Cij(IE, jE) + C` | `alpha*sum(Cij(ie, :, iN))/2 + C` |
+| `Cij` | `delta_2*(p_i - p_j)` | `3*(s_i*u_i - s_j*u_j) + delta_2*(p_i - p_j)` |
+
+Exterior transmission factors
+:   For an edge that starts at the node, `q = (r1/r2)^nx` and `kappa(IE, 1) = (r2*q - r1) / (q - 1)`. For an edge that ends at the node, `q = (r1/r2)^(nx-1) * (1+r2)/(1+r1)` and `kappa(IE, 2) = (1 - q) / (r2 - q*r1)`.
+
+Robin parameters
+:   With two edges, `alpha_opt` is chosen in closed form so that the Robin data of the neighbouring edge `j` carries no error. The Schwarz iteration then converges in two steps:
+
+    ```text
+    alpha_opt(IE) = (2*tau*(k_j - 1)/((k_j + 1)*dx) - s_j*u_j) / delta_2
+    ```
+
+    Here `k_j` is the transmission factor of edge `j` at the node, `s_j` its sign and `u_j` its velocity.
+
+Constant terms
+:   `Cij` has no velocity term. For example 0, `s_i*u_i = -s_j*u_j`, so the term `3*(s_i*u_i - s_j*u_j)` would put a jump into rho. Without it, rho is continuous at the node (`z_i - z_j = p_i - p_j`). `C = 2 * pI_val * sign_uI'` vanishes for example 0.
+
+With full transmission the node is invisible: the two edges form one interval. The result therefore equals the solution of the same scheme on [-1, 1].
+
+After the time loop, `ex0_netnondc_hf` prints the minimum and maximum number of Schwarz iterations per time step. It saves its results to `Data/non_hfex0<...>.mat`.
 
 ## Related pages
 

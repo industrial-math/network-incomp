@@ -140,4 +140,4 @@ On each edge, x = 0 is the junction and x = 1 is the exterior end.
 
 - Run `global_netnondc_m(example, tau, t_end, nx_inner)` on the same network to compare with the Maxwellian node conditions. Its result is written to `Data/min_non_mex1t0.5tau1nx50nv500.mat` and contains the same variables. See [global_netnondc_m](../usage/global-netnondc-m.md).
 - Repeat the kinetic run with smaller `epsilon` and compare it with the macroscopic result again.
-- Note that the macroscopic solvers support only `example > 0`. Example `0` is handled by the kinetic solver; see [Running the solvers](../usage/index.md).
+- Note that the macroscopic solvers support only `example > 0`. Example `0` is handled by the kinetic solver and by `ex0_netnondc_hf(tau, t_end, nx_inner)`; see [Running the solvers](../usage/index.md).

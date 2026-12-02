@@ -30,6 +30,8 @@ The warning does not stop the run. The solver uses the last iterate for that tim
 
 The two thresholds are different. The stopping test is relative (`1e-12`), and the warning test is absolute (`1e-8`). So the iteration can reach 100 iterations without the warning, as long as the final change is at most `1e-8`.
 
+`ex0_netnondc_hf` uses the same limit of 100 iterations, the same stop test and the same warning.
+
 The Robin parameters chosen before the time loop control how fast the iteration converges. The `alpha sweep` lines printed at the start report the largest nodal spectral radius of the Robin iteration. The closer this value is to 1, the slower the iteration contracts at that node. See [Schwarz iteration and Robin parameters](concepts/domain-decomposition.md) for the details.
 
 To allow more iterations, change the `100` in the `while i < 100 && ...` line of the time loop in `scr/global_netnondc_hf.m` or `scr/global_netnondc_m.m`.
@@ -79,7 +81,7 @@ If a loaded file contains `time_kin`, the run did not finish.
 
 ## Saving fails
 
-All three solvers save their results with relative paths that start with `Data/`, for example `Data/min_non_hfex1t1tau1nx100nv500testB.mat`. MATLAB resolves these paths against the current folder. For the save to work:
+All four solvers save their results with relative paths that start with `Data/`, for example `Data/min_non_hfex1t1tau1nx100nv500testB.mat`. For `ex0_netnondc_hf`, the path is `Data/non_hfex0...mat`. MATLAB resolves these paths against the current folder. For the save to work:
 
 - the current folder must be `scr/`, and
 - `scr/Data/` must exist. The repository keeps this folder with a placeholder file `scr/Data/dummy`.
@@ -107,9 +109,9 @@ All three solvers call `setup_network_topology` first, so this error appears rig
 
 ## Example 0 and the macroscopic solvers
 
-Example 0 is a single node joining two edges. The headers of `global_netnondc_hf` and `global_netnondc_m` state that only `example > 0` (junctions of three edges) is supported and that example 0 has its own solver. That solver is not part of this repository.
+Example 0 is a single node joining two edges. The headers of `global_netnondc_hf` and `global_netnondc_m` state that only `example > 0` (junctions of three edges) is supported and that example 0 has its own solver. That solver is `ex0_netnondc_hf(tau, t_end, nx_inner, nv)`.
 
-The macroscopic solvers do not check this argument. A call with `example = 0` is not rejected at the start, but these solvers are not meant to handle it. For example, the nodal constants `Cij` are set up for three edges per node. Use example 0 only with `kinetic_net_non`, which handles it with full transmission between the two edges.
+The macroscopic solvers do not check this argument. A call with `example = 0` is not rejected at the start, but these solvers are not meant to handle it. For example, the nodal constants `Cij` are set up for three edges per node. Use example 0 with `kinetic_net_non` or `ex0_netnondc_hf`.
 
 ## Alpha sweeps do not converge
 

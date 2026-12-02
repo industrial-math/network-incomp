@@ -23,7 +23,7 @@ N{1}   % fields iE, sign, ad of node 1
 
 | Example | Edges `nE` | Nodes `nN` | Exterior edges | `pB` at the exterior ends | Supported by |
 |---|---|---|---|---|---|
-| 0 | 2 | 1 | 1, 2 | 1, 2 | kinetic solver only |
+| 0 | 2 | 1 | 1, 2 | 1, 2 | `kinetic_net_non`, `ex0_netnondc_hf` |
 | 1 | 3 | 1 | 1, 2, 3 | 1, 1, 2 | all solvers |
 | 2 | 7 | 4 | 1, 7 | 1, 2 | all solvers |
 | 3 | 5 | 2 | 1, 3, 4, 5 | 1, 2, 1, 2 | all solvers |
@@ -58,12 +58,13 @@ graph LR
 
 Boundary values: `pB = [1 2]`, `uB = [0 0]`, `rhoB = [1 1]`.
 
-!!! warning "Only the kinetic solver supports example 0"
-    The headers of `global_netnondc_hf` and `global_netnondc_m` state that only `example > 0` is supported and that example 0 has its own solver. That solver is not part of this repository.
+!!! warning "global_netnondc_hf and global_netnondc_m do not support example 0"
+    The headers of `global_netnondc_hf` and `global_netnondc_m` state that only `example > 0` is supported and that example 0 has its own solver. That solver is `ex0_netnondc_hf` (`scr/ex0_netnondc_hf.m`).
 
     Example 0 is handled in these places:
 
     - `kinetic_net_non`. For two edges, the node transmission matrix is `C3 = ones(2) - eye(2)`, so all of the distribution leaving one edge enters the other.
+    - `ex0_netnondc_hf`. It calls the `case 0` branch of `couplinghf` and couples the two edges at the node with Robin transmission conditions and a Schwarz iteration.
     - The `case 0` branches of `couplinghf` and `couplingm`. Each solves a fixed 8×8 linear system for the two edges. `kinetic_net_non` calls `couplinghf` to build its initial condition.
 
     See [Coupling conditions](../concepts/coupling-conditions.md).

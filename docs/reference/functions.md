@@ -4,16 +4,17 @@ This page lists every MATLAB function in `scr/` with its signature, inputs and r
 
 ## Overview
 
-The repository contains six function files. The two macroscopic solvers also contain two local helper functions each.
+The repository contains seven function files. The two macroscopic solvers also contain two local helper functions each.
 
 | Function | File | Called by |
 |---|---|---|
-| `setup_network_topology` | `scr/setup_network_topology.m` | all three solvers |
-| `couplinghf` | `scr/couplinghf.m` | `global_netnondc_hf`, `kinetic_net_non` |
+| `setup_network_topology` | `scr/setup_network_topology.m` | all four solvers |
+| `couplinghf` | `scr/couplinghf.m` | `global_netnondc_hf`, `kinetic_net_non`, `ex0_netnondc_hf` |
 | `couplingm` | `scr/couplingm.m` | `global_netnondc_m` |
 | `kinetic_net_non` | `scr/kinetic_net_non.m` | user |
 | `global_netnondc_hf` | `scr/global_netnondc_hf.m` | user |
 | `global_netnondc_m` | `scr/global_netnondc_m.m` | user |
+| `ex0_netnondc_hf` | `scr/ex0_netnondc_hf.m` | user |
 | `node_spectral_radius` | local function in `global_netnondc_hf.m` and `global_netnondc_m.m` | the enclosing solver |
 | `update_kappa` | local function in `global_netnondc_hf.m` and `global_netnondc_m.m` | the enclosing solver |
 
@@ -29,11 +30,13 @@ graph TD
     GM --> M[couplingm]
     GM --> NSR2[node_spectral_radius]
     GM --> UK2[update_kappa]
+    E0[ex0_netnondc_hf] --> T
+    E0 --> HF
 ```
 
 ## Solvers
 
-The three solvers return nothing. They write their results to a `.mat` file in `Data/`, relative to the current folder. See [Output files](output-files.md) for the file names and stored variables.
+The four solvers return nothing. They write their results to a `.mat` file in `Data/`, relative to the current folder. See [Output files](output-files.md) for the file names and stored variables.
 
 ### kinetic_net_non
 
@@ -84,6 +87,23 @@ This solver has the same structure as `global_netnondc_hf`. The difference is th
 
 The arguments and their validation are the same as for `global_netnondc_hf`. The output file is `Data/min_non_mex<...>.mat` and holds the same variables.
 
+### ex0_netnondc_hf
+
+```matlab
+ex0_netnondc_hf(tau, t_end, nx_inner, nv)
+```
+
+This solver handles the convection-diffusion equation for `z = p - a^2*rho` on the two edges of example 0. `example` is not an argument: it is fixed to 0 inside the function. The function asserts that the network has one node with two edges. The coupling data comes from half-range moments through `couplinghf`.
+
+| Argument | Validation | Meaning |
+|---|---|---|
+| `tau` | `(1,1) double` | diffusion coefficient |
+| `t_end` | `(1,1) double` | final time |
+| `nx_inner` | `(1,1) double` | number of inner grid cells per edge |
+| `nv` | `(1,1) double`, default `500` | number of velocity cells on `[-8, 8]` |
+
+The output file is `Data/non_hfex0t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat`. It stores the same variables as `global_netnondc_hf`. The Robin parameters are set in closed form, so the solver uses no `fminsearch` and no local helpers. After the time loop it prints one line `Schwarz iterations per time step: min <min>, max <max>`.
+
 ## Network setup
 
 ### setup_network_topology
@@ -128,7 +148,7 @@ This function computes the coupling conditions from the half-moment approximatio
 
 | Argument | Validation | Meaning |
 |---|---|---|
-| `example` | `(1,1) double` | `0` selects the fixed two-edge system; any other value selects the general network assembly |
+| `example` | `(1,1) double` | `0` selects the fixed two-edge system (used by `kinetic_net_non` and `ex0_netnondc_hf`); any other value selects the general network assembly |
 | `g` | `(:,:) double` | half-range moments per edge; the solvers pass `[rho1; u1; p1]` (3 × `nE`) |
 | `nE` | `(1,1) double` | number of edges |
 | `nN` | `(1,1) double` | number of nodes |
@@ -201,20 +221,21 @@ These values are set in the source code. Changing them means editing the `.m` fi
 
 | Constant | Value | Where |
 |---|---|---|
-| Velocity range | `[-8, 8]`, cell midpoints, `dv = 16/nv` | all three solvers |
-| Maxwellian | `M = exp(-v.^2/2)/sqrt(2*pi)` | all three solvers |
-| Edge domain | `[0, 1]`, `dx = 1/nx_inner` | all three solvers |
-| Ghost cells | one per edge end, `nx = nx_inner + 2` | all three solvers |
-| Initial state | `rho = 1`, `u = 0`, `p = 1` on every edge | all three solvers |
-| Sound speed `a` | `sqrt(3)` | `global_netnondc_hf`, `global_netnondc_m` |
+| Velocity range | `[-8, 8]`, cell midpoints, `dv = 16/nv` | all four solvers |
+| Maxwellian | `M = exp(-v.^2/2)/sqrt(2*pi)` | all four solvers |
+| Edge domain | `[0, 1]`, `dx = 1/nx_inner` | all four solvers |
+| Ghost cells | one per edge end, `nx = nx_inner + 2` | all four solvers |
+| Initial state | `rho = 1`, `u = 0`, `p = 1` on every edge | all four solvers |
+| Sound speed `a` | `sqrt(3)` | `global_netnondc_hf`, `global_netnondc_m`, `ex0_netnondc_hf` |
 | `delta_2` | `2.9155` | `global_netnondc_hf` |
 | `delta_2` | `3*sqrt(2*pi)/(2*(pi-2))` | `global_netnondc_m` |
-| Macroscopic time step | `dt = dx`, `round(t_end/dx)` steps | `global_netnondc_hf`, `global_netnondc_m` |
+| `delta_2` | `sqrt(2*pi)/(2*(pi-2))` | `ex0_netnondc_hf` |
+| Macroscopic time step | `dt = dx`, `round(t_end/dx)` steps | `global_netnondc_hf`, `global_netnondc_m`, `ex0_netnondc_hf` |
 | Robin parameter start value | `1` | `global_netnondc_hf`, `global_netnondc_m` |
 | `fminsearch` options | `TolX 1e-10`, `TolFun 1e-8`, `MaxFunEvals 5000`, `MaxIter 5000` | `global_netnondc_hf`, `global_netnondc_m` |
 | Alpha sweeps | at most 20, stop when the max. change in alpha is `< 1e-6` | `global_netnondc_hf`, `global_netnondc_m` |
-| Schwarz iteration | at most 100 iterations, stop when the change is `<= 1e-12 * max(1, max(abs(z)))` | `global_netnondc_hf`, `global_netnondc_m` |
-| Schwarz warning threshold | change `> 1e-8` after the iteration | `global_netnondc_hf`, `global_netnondc_m` |
+| Schwarz iteration | at most 100 iterations, stop when the change is `<= 1e-12 * max(1, max(abs(z)))` | `global_netnondc_hf`, `global_netnondc_m`, `ex0_netnondc_hf` |
+| Schwarz warning threshold | change `> 1e-8` after the iteration | `global_netnondc_hf`, `global_netnondc_m`, `ex0_netnondc_hf` |
 | Kinetic time step | `epsilon*dx/8`, capped at the remaining time | `kinetic_net_non` |
 | Checkpoint interval | 600 s wall-clock time | `kinetic_net_non` |
 | Kinetic node matrix `C3` | `ones(2) - eye(2)` for example 0, `(ones(3) - eye(3))/2` otherwise | `kinetic_net_non` |
