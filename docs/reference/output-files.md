@@ -1,6 +1,6 @@
 # Output files
 
-The three solvers write their results as MATLAB `.mat` files into the `Data/` folder, relative to the current MATLAB folder. This page lists every file the code writes, how the file names are built, and the variables and array shapes stored in each file.
+The four solvers write their results as MATLAB `.mat` files into the `Data/` folder, relative to the current MATLAB folder. This page lists every file the code writes, how the file names are built, and the variables and array shapes stored in each file.
 
 ## The `Data/` folder
 
@@ -23,6 +23,7 @@ cd path/to/network-incomp/scr
 | [`kinetic_net_non`](../usage/kinetic-net-non.md) (temporary) | `Data/tempnon_kinex<example>t<t_end>eps<epsilon>tau<tau>nx<nx_inner>nv<nv>.mat` | briefly at each checkpoint, then renamed |
 | [`global_netnondc_hf`](../usage/global-netnondc-hf.md) | `Data/min_non_hfex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>testB.mat` | at the end of the run |
 | [`global_netnondc_m`](../usage/global-netnondc-m.md) | `Data/min_non_mex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` | at the end of the run |
+| `ex0_netnondc_hf` | `Data/non_hfex0t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` | at the end of the run |
 
 ## File names
 
@@ -95,6 +96,8 @@ end
 ## Macroscopic solvers: `min_non_hfex...testB.mat` and `min_non_mex...mat`
 
 `global_netnondc_hf` and `global_netnondc_m` store the same set of variables. They differ only in the file name and in how the coupled values were computed. See [Coupling conditions](../concepts/coupling-conditions.md).
+
+`ex0_netnondc_hf` writes `Data/non_hfex0t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat`, which stores the same variables. In this file, `example` is 0.
 
 | Variable | Size | Content |
 |---|---|---|

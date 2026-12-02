@@ -38,7 +38,7 @@ All arguments are scalar doubles (`(1,1) double` in the `arguments` block).
 | `nv` | Number of velocity cells on [-8, 8]. They are used to compute the half-range moments of the boundary distributions. | `500` |
 
 !!! warning "example 0"
-    The function header states that only `example > 0` is supported and that example 0 has its own solver. Do not call `global_netnondc_hf` with `example = 0`.
+    The function header states that only `example > 0` is supported and that example 0 has its own solver. Do not call `global_netnondc_hf` with `example = 0`. For example 0, use `ex0_netnondc_hf(tau, t_end, nx_inner, nv)` instead; see [Running the solvers](index.md).
 
 ## Fixed settings
 

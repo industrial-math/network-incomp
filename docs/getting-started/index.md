@@ -9,10 +9,10 @@ You need a MATLAB installation. The code uses only functions from core MATLAB:
 | Used in the code | Where |
 | --- | --- |
 | `arguments` blocks for input validation and defaults | all solver and coupling functions |
-| `decomposition` (factorise the edge matrices once) | `global_netnondc_hf.m`, `global_netnondc_m.m` |
+| `decomposition` (factorise the edge matrices once) | `global_netnondc_hf.m`, `global_netnondc_m.m`, `ex0_netnondc_hf.m` |
 | `fminsearch`, `optimset` (optimise the Robin parameters) | `global_netnondc_hf.m`, `global_netnondc_m.m` |
 | `linsolve` and `\` (solve the coupling systems) | `couplinghf.m`, `couplingm.m` |
-| `speye`, `spdiags` (sparse system matrices) | `global_netnondc_hf.m`, `global_netnondc_m.m` |
+| `speye`, `spdiags` (sparse system matrices) | `global_netnondc_hf.m`, `global_netnondc_m.m`, `ex0_netnondc_hf.m` |
 
 !!! note "MATLAB version"
     `arguments` blocks are only available in MATLAB R2019b and later. Older releases cannot parse the function files.
@@ -37,6 +37,7 @@ network-incomp/
     ├── couplingm.m                # node coupling, Maxwellian node conditions
     ├── kinetic_net_non.m          # kinetic BGK reference solver
     ├── global_netnondc_hf.m       # macroscopic solver with couplinghf
+    ├── ex0_netnondc_hf.m          # macroscopic solver for example 0 with couplinghf
     └── global_netnondc_m.m        # macroscopic solver with couplingm
 ```
 
@@ -46,6 +47,7 @@ The solvers call the other files directly:
 | --- | --- |
 | `kinetic_net_non` | `setup_network_topology`, `couplinghf` |
 | `global_netnondc_hf` | `setup_network_topology`, `couplinghf` |
+| `ex0_netnondc_hf` | `setup_network_topology`, `couplinghf` |
 | `global_netnondc_m` | `setup_network_topology`, `couplingm` |
 
 ## Work from the `scr/` folder

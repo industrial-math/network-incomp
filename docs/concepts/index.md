@@ -79,7 +79,7 @@ In the code, the coupling data at the nodes is computed from half-range velocity
 
 | Variant | Function | Half-range moments used | Used by |
 |---|---|---|---|
-| Half-moment approximation | `couplinghf` | 0th, 1st and 2nd | `global_netnondc_hf`, and `kinetic_net_non` for its well-prepared initial condition |
+| Half-moment approximation | `couplinghf` | 0th, 1st and 2nd | `global_netnondc_hf`, `ex0_netnondc_hf`, and `kinetic_net_non` for its well-prepared initial condition |
 | Maxwellian node conditions | `couplingm` | 1st and 2nd | `global_netnondc_m` |
 
 In the time-dependent problem for `z`, the edges are coupled at the nodes by optimised Robin transmission conditions. The resulting system is solved with a Schwarz domain-decomposition iteration, so each edge can be solved on its own within one iteration step.
@@ -98,17 +98,20 @@ flowchart TD
     T[setup_network_topology<br/>network and boundary states] --> K[kinetic_net_non<br/>BGK model, parameter epsilon]
     T --> HF[global_netnondc_hf<br/>diffusion limit]
     T --> M[global_netnondc_m<br/>diffusion limit]
+    T --> EX0[ex0_netnondc_hf<br/>diffusion limit, example 0]
     CHF[couplinghf<br/>half-moment approximation] --> HF
+    CHF --> EX0
     CHF -->|well-prepared initial condition| K
     CM[couplingm<br/>Maxwellian node conditions] --> M
     K --> DK[Data/non_kinex...mat<br/>rhoK, uK, pK, TK]
     HF --> DHF[Data/min_non_hfex...testB.mat<br/>rhoI, uI, pI, z]
     M --> DM[Data/min_non_mex...mat<br/>rhoI, uI, pI, z]
+    EX0 --> DEX0[Data/non_hfex0...mat<br/>rhoI, uI, pI, z]
     DK -.->|reference| DHF
     DK -.->|reference| DM
 ```
 
 !!! note
-    The macroscopic solvers support only networks with `example > 0`, which are junctions of three edges. The two-edge network `example = 0` is handled by the kinetic solver and by separate branches in the coupling functions.
+    The macroscopic solvers support only networks with `example > 0`, which are junctions of three edges. The two-edge network `example = 0` is handled by `kinetic_net_non`, by `ex0_netnondc_hf` (diffusion limit), and by separate branches in the coupling functions.
 
 To run the solvers, see [Running the solvers](../usage/index.md).

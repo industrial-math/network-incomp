@@ -22,7 +22,7 @@ flowchart LR
     A["Boundary states<br/>pB, uB, rhoB"] --> B["Linearised kinetic<br/>boundary distributions<br/>BC_L, BC_R"]
     B --> C["Half-range moments g"]
     C --> D{"Coupling function"}
-    D -->|"global_netnondc_hf<br/>kinetic_net_non"| E["couplinghf"]
+    D -->|"global_netnondc_hf<br/>kinetic_net_non<br/>ex0_netnondc_hf"| E["couplinghf"]
     D -->|"global_netnondc_m"| F["couplingm"]
     E --> G["S, q, rho per edge"]
     F --> G
@@ -50,7 +50,7 @@ For these velocities the solver forms the moments `rho1 = ∫ f dv`, `u1 = ∫ v
 
 | Function | `g` | Used by |
 |---|---|---|
-| `couplinghf` | `[rho1; u1; p1]` (0th, 1st, 2nd moment) | `global_netnondc_hf`, `kinetic_net_non` |
+| `couplinghf` | `[rho1; u1; p1]` (0th, 1st, 2nd moment) | `global_netnondc_hf`, `kinetic_net_non`, `ex0_netnondc_hf` |
 | `couplingm` | `[u1; p1]` (1st, 2nd moment) | `global_netnondc_m` |
 
 Only the columns of `g` that belong to exterior edge ends (`ad == 0`) enter the right-hand side.
@@ -161,7 +161,7 @@ Example 0 has two edges that both start at a single node (see [Network examples]
 - Row 8: `S_1 - S_2 + del1 (q_1 + q_2) = 0`.
 - The system is solved with `linsolve`.
 
-This branch reads three rows from `g`, so it expects the `[rho1; u1; p1]` layout. In practice only `kinetic_net_non` calls it, through `couplinghf`. The macroscopic solvers support only `example > 0`.
+This branch reads three rows from `g`, so it expects the `[rho1; u1; p1]` layout. It is called through `couplinghf` by `kinetic_net_non` and `ex0_netnondc_hf`. `global_netnondc_hf` and `global_netnondc_m` support only `example > 0`.
 
 ## Kinetic node rule
 
