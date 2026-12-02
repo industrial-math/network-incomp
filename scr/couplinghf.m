@@ -1,5 +1,4 @@
-function [S, q, rho] = couplinghf(example, g, nE, nN, N)
-% This code is written without any help of AI
+function [p, u, rho] = couplinghf(example, g, nE, nN, N)
 % Computes coupling conditions at network nodes.
 % Solves a linear system based on half-moment approximation and kinetic coupling conditions
 arguments
@@ -30,8 +29,8 @@ switch example
         m = linsolve(A, b);
 
         % Return coupled variables
-        S   = m(1:nE)';
-        q   = m(nE+1 : 2*nE)';
+        p   = m(1:nE)';
+        u   = m(nE+1 : 2*nE)';
         rho = m(nE*2+1 : nE*3)';
 
     otherwise
@@ -94,8 +93,8 @@ switch example
         m = A \ b;
         
         % Return coupled variables
-        S   = m(1:nE)';
-        q   = m(nE+1 : 2*nE)';
+        p   = m(1:nE)';
+        u   = m(nE+1 : 2*nE)';
         rho = m(nE*2+1 : nE*3)';
 end
 end
