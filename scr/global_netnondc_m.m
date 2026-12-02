@@ -3,7 +3,7 @@ function global_netnondc_m(example, tau, t_end, nx_inner, nv)
 %GLOBAL_NETNONDC_M  Diffusion limit of a linear kinetic model on a network
 %   with Maxwellian boundary conditions at the nodes.
 %
-%   GLOBAL_NETNONDC_M(example, tau, t_end, nx_inner, nv, save_data) solves
+%   GLOBAL_NETNONDC_M(example, tau, t_end, nx_inner, nv) solves
 %   the convection-diffusion equation for z = p - a^2*rho on every edge of a
 %   network. Edges are coupled at the nodes by optimized Robin transmission
 %   conditions and solved with a Schwarz domain-decomposition iteration.
@@ -12,13 +12,15 @@ function global_netnondc_m(example, tau, t_end, nx_inner, nv)
 %
 %   Inputs:
 %     example   - ID of the network topology (see setup_network_topology)
+%                 Only example > 0 is supported (junctions of three edges);
+%                 example 0 has its own solver.
 %     tau       - diffusion coefficient
 %     t_end     - final time
 %     nx_inner  - number of inner grid cells per edge (edges are [0,1])
 %     nv        - number of velocity cells on [-8, 8] (default: 500)
 %
 %   Output:
-%     The esults are saved to Data/min_non_mex<...>.mat.
+%     The results are saved to Data/min_non_mex<...>.mat.
 %
 %   Dependencies: setup_network_topology.m, couplingm.m
 

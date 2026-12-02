@@ -1,0 +1,19 @@
+name: Citation
+
+# Checks CITATION.cff (GitHub's "Cite this repository", Zenodo) against the Citation File Format schema.
+on:
+  push:
+    branches: ["main"]
+    paths: [CITATION.cff]
+  pull_request:
+    paths: [CITATION.cff]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  citation:
+    uses: industrial-math/.github/.github/workflows/citation.yml@main
+    # with:
+    #   runs-on: private-runner   # a self-hosted runner (private repositories, see SETUP.md)
