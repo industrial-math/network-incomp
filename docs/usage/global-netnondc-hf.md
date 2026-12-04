@@ -92,10 +92,10 @@ See [Troubleshooting](../troubleshooting.md).
 The results are saved to a path relative to the current folder:
 
 ```text
-Data/min_non_hfex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>testB.mat
+Data/min_non_hfex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat
 ```
 
-For example, `global_netnondc_hf(1, 0.1, 1, 100)` writes `Data/min_non_hfex1t1tau0.1nx100nv500testB.mat`. Run MATLAB from `scr/` so that `Data/` resolves to `scr/Data/`; see [Getting started](../getting-started/index.md).
+For example, `global_netnondc_hf(1, 0.1, 1, 100)` writes `Data/min_non_hfex1t1tau0.1nx100nv500.mat`. Run MATLAB from `scr/` so that `Data/` resolves to `scr/Data/`; see [Getting started](../getting-started/index.md).
 
 Stored variables:
 
@@ -116,7 +116,7 @@ Here `nx = nx_inner + 2`: the first and the last row of each column are ghost ce
 cd scr
 global_netnondc_hf(2, 0.1, 1, 100);
 
-S = load("Data/min_non_hfex2t1tau0.1nx100nv500testB.mat");
+S = load("Data/min_non_hfex2t1tau0.1nx100nv500.mat");
 plot(S.rhoI(2:end-1, :));        % inner cells, one line per edge
 legend("edge " + (1:size(S.rhoI, 2)));
 ```

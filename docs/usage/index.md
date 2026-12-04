@@ -57,7 +57,7 @@ To compare the models, run them on the same network with the same `example`, `ta
 | Supported `example` | 0–5 | 1–5 | 1–5 | 0 only (no `example` argument, fixed to 0) |
 | Node coupling | kinetic transmission matrix `C3` | `couplinghf` (0th, 1st, 2nd moments) | `couplingm` (1st, 2nd moments) | `couplinghf` (case 0) |
 | Time step | `epsilon*dx/8` | `dx` | `dx` | `dx` |
-| Output file | `Data/non_kinex<example>t<t_end>eps<epsilon>tau<tau>nx<nx_inner>nv<nv>.mat` | `Data/min_non_hfex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>testB.mat` | `Data/min_non_mex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` | `Data/non_hfex0t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` |
+| Output file | `Data/non_kinex<example>t<t_end>eps<epsilon>tau<tau>nx<nx_inner>nv<nv>.mat` | `Data/min_non_hfex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` | `Data/min_non_mex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` | `Data/non_hfex0t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` |
 | Stored results | `rhoK`, `uK`, `pK`, `TK` | `rhoI`, `uI`, `pI`, `z`, `rhoB`, `uB`, `pB` | `rhoI`, `uI`, `pI`, `z`, `rhoB`, `uB`, `pB` | `rhoI`, `uI`, `pI`, `z`, `rhoB`, `uB`, `pB` |
 
 For all three solvers:

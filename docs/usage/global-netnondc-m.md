@@ -55,7 +55,7 @@ The two macroscopic solvers share the grid, initial state, Robin parameter optim
 | Robin constant `delta_2` | `3*sqrt(2*pi)/(2*(pi-2))` (about 3.2936) | `2.9155` |
 | `del1` in the coupling (examples > 0) | `4/(3*sqrt(2*pi))` | `0.528767` |
 | Size of the coupling system (examples > 0) | `3*nE` unknowns | `4*nE` unknowns |
-| Output file | `Data/min_non_mex...nv<nv>.mat` | `Data/min_non_hfex...nv<nv>testB.mat` |
+| Output file | `Data/min_non_mex...nv<nv>.mat` | `Data/min_non_hfex...nv<nv>.mat` |
 
 ## Running it
 

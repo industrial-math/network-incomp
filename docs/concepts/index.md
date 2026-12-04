@@ -104,7 +104,7 @@ flowchart TD
     CHF -->|well-prepared initial condition| K
     CM[couplingm<br/>Maxwellian node conditions] --> M
     K --> DK[Data/non_kinex...mat<br/>rhoK, uK, pK, TK]
-    HF --> DHF[Data/min_non_hfex...testB.mat<br/>rhoI, uI, pI, z]
+    HF --> DHF[Data/min_non_hfex...mat<br/>rhoI, uI, pI, z]
     M --> DM[Data/min_non_mex...mat<br/>rhoI, uI, pI, z]
     EX0 --> DEX0[Data/non_hfex0...mat<br/>rhoI, uI, pI, z]
     DK -.->|reference| DHF

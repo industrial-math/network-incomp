@@ -75,7 +75,7 @@ This solver handles the convection-diffusion equation for `z = p - a^2*rho` on e
 | `nx_inner` | `(1,1) double` | number of inner grid cells per edge |
 | `nv` | `(1,1) double`, default `500` | number of velocity cells on `[-8, 8]` |
 
-The output file is `Data/min_non_hfex<...>testB.mat`. It stores `rhoI`, `uI`, `pI`, `z`, `rhoB`, `uB`, `pB` and the input parameters. The solver prints one `alpha sweep` line per optimisation sweep.
+The output file is `Data/min_non_hfex<...>.mat`. It stores `rhoI`, `uI`, `pI`, `z`, `rhoB`, `uB`, `pB` and the input parameters. The solver prints one `alpha sweep` line per optimisation sweep.
 
 ### global_netnondc_m
 

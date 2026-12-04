@@ -81,7 +81,7 @@ If a loaded file contains `time_kin`, the run did not finish.
 
 ## Saving fails
 
-All four solvers save their results with relative paths that start with `Data/`, for example `Data/min_non_hfex1t1tau1nx100nv500testB.mat`. For `ex0_netnondc_hf`, the path is `Data/non_hfex0...mat`. MATLAB resolves these paths against the current folder. For the save to work:
+All four solvers save their results with relative paths that start with `Data/`, for example `Data/min_non_hfex1t1tau1nx100nv500.mat`. For `ex0_netnondc_hf`, the path is `Data/non_hfex0...mat`. MATLAB resolves these paths against the current folder. For the save to work:
 
 - the current folder must be `scr/`, and
 - `scr/Data/` must exist. The repository keeps this folder with a placeholder file `scr/Data/dummy`.
