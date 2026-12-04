@@ -59,10 +59,10 @@ The two macroscopic solvers share the grid, initial state, Robin parameter optim
 
 ## Running it
 
-Run MATLAB from the `scr/` folder so that `Data/` resolves to `scr/Data/`:
+Run MATLAB from the `src/` folder so that `Data/` resolves to `src/Data/`:
 
 ```matlab
-cd scr
+cd src
 global_netnondc_m(2, 1, 1, 100)
 ```
 

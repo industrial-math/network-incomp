@@ -12,7 +12,7 @@ For the meaning of `nE`, `nN`, `iE`, `sign` and `ad`, see [Network topology](../
 
 Every edge is parametrised on `[0, 1]`. In the graphs below, an arrow points from the edge's `x = 0` end to its `x = 1` end. Boxes labelled with `pB` mark exterior edge ends and show the pressure prescribed there.
 
-To inspect an example in MATLAB, call the function from the `scr/` folder:
+To inspect an example in MATLAB, call the function from the `src/` folder:
 
 ```matlab
 [nE, nN, N, pB, uB, rhoB] = setup_network_topology(2);
@@ -59,7 +59,7 @@ graph LR
 Boundary values: `pB = [1 2]`, `uB = [0 0]`, `rhoB = [1 1]`.
 
 !!! warning "global_netnondc_hf and global_netnondc_m do not support example 0"
-    The headers of `global_netnondc_hf` and `global_netnondc_m` state that only `example > 0` is supported and that example 0 has its own solver. That solver is `ex0_netnondc_hf` (`scr/ex0_netnondc_hf.m`).
+    The headers of `global_netnondc_hf` and `global_netnondc_m` state that only `example > 0` is supported and that example 0 has its own solver. That solver is `ex0_netnondc_hf` (`src/ex0_netnondc_hf.m`).
 
     Example 0 is handled in these places:
 

@@ -1,6 +1,6 @@
 # Running the solvers
 
-The repository has four solver functions in `scr/`: one kinetic reference solver and three solvers for the macroscopic diffusion limit. This page helps you choose between them and compares their inputs and output files.
+The repository has four solver functions in `src/`: one kinetic reference solver and three solvers for the macroscopic diffusion limit. This page helps you choose between them and compares their inputs and output files.
 
 ## The four solvers
 
@@ -71,10 +71,10 @@ Each output file also stores the input parameters. [Output files](../reference/o
 
 ## Calling a solver
 
-The output paths are relative (`Data/...`), so run the solvers from the `scr/` folder. See [Getting started](../getting-started/index.md).
+The output paths are relative (`Data/...`), so run the solvers from the `src/` folder. See [Getting started](../getting-started/index.md).
 
 ```matlab
-cd scr
+cd src
 kinetic_net_non(1, epsilon, tau, t_end, nx_inner)      % kinetic reference
 global_netnondc_hf(1, tau, t_end, nx_inner)            % half-moment coupling
 global_netnondc_m(1, tau, t_end, nx_inner)             % Maxwellian coupling

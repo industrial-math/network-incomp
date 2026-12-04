@@ -1,10 +1,10 @@
 # Schwarz iteration and Robin parameters
 
-The macroscopic solvers `global_netnondc_hf` and `global_netnondc_m` advance the limit equation in time edge by edge. At the nodes, the edges exchange data through optimized Robin transmission conditions, and a Schwarz domain-decomposition iteration makes the edge solutions consistent at each time step. This page describes that scheme as it is implemented in `scr/global_netnondc_hf.m` and `scr/global_netnondc_m.m`.
+The macroscopic solvers `global_netnondc_hf` and `global_netnondc_m` advance the limit equation in time edge by edge. At the nodes, the edges exchange data through optimized Robin transmission conditions, and a Schwarz domain-decomposition iteration makes the edge solutions consistent at each time step. This page describes that scheme as it is implemented in `src/global_netnondc_hf.m` and `src/global_netnondc_m.m`.
 
 Both solvers use the same scheme. They differ only in the coupling function that provides the constant pressure and velocity per edge (`couplinghf` or `couplingm`, see [Coupling conditions](coupling-conditions.md)) and in the constant `delta_2`.
 
-`ex0_netnondc_hf` (`scr/ex0_netnondc_hf.m`) uses this scheme for example 0, the two-edge network. Its differences are listed in [Example 0 (`ex0_netnondc_hf`)](#example-0-ex0_netnondc_hf).
+`ex0_netnondc_hf` (`src/ex0_netnondc_hf.m`) uses this scheme for example 0, the two-edge network. Its differences are listed in [Example 0 (`ex0_netnondc_hf`)](#example-0-ex0_netnondc_hf).
 
 ## What is solved on each edge
 

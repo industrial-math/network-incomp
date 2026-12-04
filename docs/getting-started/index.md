@@ -1,6 +1,6 @@
 # Getting started
 
-network-incomp is a set of MATLAB functions with no installer. To use it, you need MATLAB, a copy of the repository, and the `scr/` folder as your current folder. The solvers find each other there and write their results to `scr/Data/`.
+network-incomp is a set of MATLAB functions with no installer. To use it, you need MATLAB, a copy of the repository, and the `src/` folder as your current folder. The solvers find each other there and write their results to `src/Data/`.
 
 ## Requirements
 
@@ -25,11 +25,11 @@ Clone the repository:
 git clone https://github.com/industrial-math/network-incomp.git
 ```
 
-All MATLAB code is in the `scr/` folder:
+All MATLAB code is in the `src/` folder:
 
 ```text
 network-incomp/
-└── scr/
+└── src/
     ├── Data/
     │   └── dummy                  # placeholder so the output folder exists
     ├── setup_network_topology.m   # built-in network examples
@@ -50,7 +50,7 @@ The solvers call the other files directly:
 | `ex0_netnondc_hf` | `setup_network_topology`, `couplinghf` |
 | `global_netnondc_m` | `setup_network_topology`, `couplingm` |
 
-## Work from the `scr/` folder
+## Work from the `src/` folder
 
 Each solver saves its results with a relative path that starts with `Data/`, for example:
 
@@ -59,20 +59,20 @@ dataname = "Data/min_non_hfex" + example + "t" + t_end + ...;
 save(dataname, ...);
 ```
 
-MATLAB resolves this path against the current folder. Make `scr/` your current folder before you run anything:
+MATLAB resolves this path against the current folder. Make `src/` your current folder before you run anything:
 
 ```matlab
-cd path/to/network-incomp/scr
+cd path/to/network-incomp/src
 ```
 
-From `scr/`, MATLAB also finds `setup_network_topology.m`, `couplinghf.m` and `couplingm.m` without changing the path.
+From `src/`, MATLAB also finds `setup_network_topology.m`, `couplinghf.m` and `couplingm.m` without changing the path.
 
 !!! warning "Keep the `Data/` folder"
-    The solvers do not create `Data/`. The repository keeps `scr/Data/` with a `dummy` file, so it exists after cloning. If you delete it, or run a solver from another folder, `save` fails at the end of the run. For `kinetic_net_non`, it can also fail at the first checkpoint. Adding `scr/` to the MATLAB path with `addpath` is not enough, because `Data/` is still resolved against the current folder.
+    The solvers do not create `Data/`. The repository keeps `src/Data/` with a `dummy` file, so it exists after cloning. If you delete it, or run a solver from another folder, `save` fails at the end of the run. For `kinetic_net_non`, it can also fail at the first checkpoint. Adding `src/` to the MATLAB path with `addpath` is not enough, because `Data/` is still resolved against the current folder.
 
 ## Check the setup
 
-From `scr/`, load one of the built-in networks:
+From `src/`, load one of the built-in networks:
 
 ```matlab
 [nE, nN] = setup_network_topology(1)

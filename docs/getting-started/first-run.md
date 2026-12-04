@@ -2,7 +2,7 @@
 
 This walkthrough runs the half-moment macroscopic solver and the kinetic reference solver on the same small network, then loads both result files and plots the densities edge by edge.
 
-It assumes MATLAB is set up as described in [Getting started](index.md) and that the working directory is `scr/`. All solvers write their results to `Data/` relative to the working directory.
+It assumes MATLAB is set up as described in [Getting started](index.md) and that the working directory is `src/`. All solvers write their results to `Data/` relative to the working directory.
 
 ## The network used here
 

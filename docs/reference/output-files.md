@@ -4,12 +4,12 @@ The four solvers write their results as MATLAB `.mat` files into the `Data/` fol
 
 ## The `Data/` folder
 
-All `save` calls in the solvers use paths that start with `Data/`, for example `"Data/non_kinex" + ...`. These paths are relative, so they resolve against MATLAB's current folder. The repository provides the folder as `scr/Data/`, which contains only a placeholder file named `dummy` so that the folder exists in the repository.
+All `save` calls in the solvers use paths that start with `Data/`, for example `"Data/non_kinex" + ...`. These paths are relative, so they resolve against MATLAB's current folder. The repository provides the folder as `src/Data/`, which contains only a placeholder file named `dummy` so that the folder exists in the repository.
 
-Run the solvers with `scr/` as the current MATLAB folder:
+Run the solvers with `src/` as the current MATLAB folder:
 
 ```matlab
-cd path/to/network-incomp/scr
+cd path/to/network-incomp/src
 ```
 
 !!! warning

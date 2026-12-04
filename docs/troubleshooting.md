@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This page lists the warnings, errors and slow runs that follow from how the solvers in `scr/` are written. For each one it explains the cause and what you can do about it.
+This page lists the warnings, errors and slow runs that follow from how the solvers in `src/` are written. For each one it explains the cause and what you can do about it.
 
 | Symptom | Section |
 |---|---|
@@ -34,7 +34,7 @@ The two thresholds are different. The stopping test is relative (`1e-12`), and t
 
 The Robin parameters chosen before the time loop control how fast the iteration converges. The `alpha sweep` lines printed at the start report the largest nodal spectral radius of the Robin iteration. The closer this value is to 1, the slower the iteration contracts at that node. See [Schwarz iteration and Robin parameters](concepts/domain-decomposition.md) for the details.
 
-To allow more iterations, change the `100` in the `while i < 100 && ...` line of the time loop in `scr/global_netnondc_hf.m` or `scr/global_netnondc_m.m`.
+To allow more iterations, change the `100` in the `while i < 100 && ...` line of the time loop in `src/global_netnondc_hf.m` or `src/global_netnondc_m.m`.
 
 ## Slow kinetic runs for small epsilon
 
@@ -83,13 +83,13 @@ If a loaded file contains `time_kin`, the run did not finish.
 
 All four solvers save their results with relative paths that start with `Data/`, for example `Data/min_non_hfex1t1tau1nx100nv500.mat`. For `ex0_netnondc_hf`, the path is `Data/non_hfex0...mat`. MATLAB resolves these paths against the current folder. For the save to work:
 
-- the current folder must be `scr/`, and
-- `scr/Data/` must exist. The repository keeps this folder with a placeholder file `scr/Data/dummy`.
+- the current folder must be `src/`, and
+- `src/Data/` must exist. The repository keeps this folder with a placeholder file `src/Data/dummy`.
 
-If you start a solver from another folder, for example after adding `scr/` to the path with `addpath`, MATLAB looks for `Data/` in that other folder. If the folder is not there, `save` fails. Change to the `scr/` folder before you run anything:
+If you start a solver from another folder, for example after adding `src/` to the path with `addpath`, MATLAB looks for `Data/` in that other folder. If the folder is not there, `save` fails. Change to the `src/` folder before you run anything:
 
 ```matlab
-cd path/to/network-incomp/scr
+cd path/to/network-incomp/src
 ```
 
 !!! warning
@@ -133,4 +133,4 @@ If `fminsearch` reaches these limits, it may print its own message.
 
 Parameters that are not fully converged can still be usable. What matters for the time loop is the reported nodal spectral radius, because it controls how fast the Schwarz iteration converges. If you also see [Schwarz iteration warnings](#schwarz-iteration-did-not-converge), the parameters are the first thing to look at.
 
-To allow more sweeps or use a different tolerance, edit `for sweep = 1:20` and `if dalpha < 1e-6, break; end` in `scr/global_netnondc_hf.m` or `scr/global_netnondc_m.m`. See [Schwarz iteration and Robin parameters](concepts/domain-decomposition.md) for how the optimisation works.
+To allow more sweeps or use a different tolerance, edit `for sweep = 1:20` and `if dalpha < 1e-6, break; end` in `src/global_netnondc_hf.m` or `src/global_netnondc_m.m`. See [Schwarz iteration and Robin parameters](concepts/domain-decomposition.md) for how the optimisation works.

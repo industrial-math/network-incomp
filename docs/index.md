@@ -18,7 +18,7 @@ Macroscopic level
 
 The kinetic solver gives reference values. The macroscopic solvers compute the limit equations, so you can compare their results with the reference.
 
-All code is in the `scr/` folder. Results are written as `.mat` files to `scr/Data/`.
+All code is in the `src/` folder. Results are written as `.mat` files to `src/Data/`.
 
 ## Entry-point functions
 
