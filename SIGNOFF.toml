@@ -7,26 +7,22 @@ version = 4
 path = "**"
 AI-Generation = "G1"
 Human-Review = "H2"
-AI-Review = "A0"
 Assisted-by = ["Gemini 3.1 Pro"]
 Reviewed-by = ["Simone Neifeld"]
 
 [history]
 enabled = true
 default-branch = "main"
-merge-method = "merge"
 undeclared = "baseline"
 
 [[annotations]]
 path = ["scr/couplinghf.m", "scr/couplingm.m"]
 AI-Generation = "G0"
 Human-Review = "H2"
-AI-Review = "A0"
 Reviewed-by = ["Simone Neifeld"]
 
 [[annotations]]
 path = "scr/setup_network_topology.m"
 AI-Generation = "G0"
 Human-Review = "H2"
-AI-Review = "A0"
 Reviewed-by = ["Simone Neifeld"]
