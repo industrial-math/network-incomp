@@ -1,6 +1,6 @@
 # Function reference
 
-This page lists every MATLAB function in `scr/` with its signature, inputs and return values. It ends with a table of the fixed internal constants. There is no configuration file, so these constants can only be changed in the source.
+This page lists every MATLAB function in `src/` with its signature, inputs and return values. It ends with a table of the fixed internal constants. There is no configuration file, so these constants can only be changed in the source.
 
 ## Overview
 
@@ -8,13 +8,13 @@ The repository contains seven function files. The two macroscopic solvers also c
 
 | Function | File | Called by |
 |---|---|---|
-| `setup_network_topology` | `scr/setup_network_topology.m` | all four solvers |
-| `couplinghf` | `scr/couplinghf.m` | `global_netnondc_hf`, `kinetic_net_non`, `ex0_netnondc_hf` |
-| `couplingm` | `scr/couplingm.m` | `global_netnondc_m` |
-| `kinetic_net_non` | `scr/kinetic_net_non.m` | user |
-| `global_netnondc_hf` | `scr/global_netnondc_hf.m` | user |
-| `global_netnondc_m` | `scr/global_netnondc_m.m` | user |
-| `ex0_netnondc_hf` | `scr/ex0_netnondc_hf.m` | user |
+| `setup_network_topology` | `src/setup_network_topology.m` | all four solvers |
+| `couplinghf` | `src/couplinghf.m` | `global_netnondc_hf`, `kinetic_net_non`, `ex0_netnondc_hf` |
+| `couplingm` | `src/couplingm.m` | `global_netnondc_m` |
+| `kinetic_net_non` | `src/kinetic_net_non.m` | user |
+| `global_netnondc_hf` | `src/global_netnondc_hf.m` | user |
+| `global_netnondc_m` | `src/global_netnondc_m.m` | user |
+| `ex0_netnondc_hf` | `src/ex0_netnondc_hf.m` | user |
 | `node_spectral_radius` | local function in `global_netnondc_hf.m` and `global_netnondc_m.m` | the enclosing solver |
 | `update_kappa` | local function in `global_netnondc_hf.m` and `global_netnondc_m.m` | the enclosing solver |
 
@@ -75,7 +75,7 @@ This solver handles the convection-diffusion equation for `z = p - a^2*rho` on e
 | `nx_inner` | `(1,1) double` | number of inner grid cells per edge |
 | `nv` | `(1,1) double`, default `500` | number of velocity cells on `[-8, 8]` |
 
-The output file is `Data/min_non_hfex<...>testB.mat`. It stores `rhoI`, `uI`, `pI`, `z`, `rhoB`, `uB`, `pB` and the input parameters. The solver prints one `alpha sweep` line per optimisation sweep.
+The output file is `Data/min_non_hfex<...>.mat`. It stores `rhoI`, `uI`, `pI`, `z`, `rhoB`, `uB`, `pB` and the input parameters. The solver prints one `alpha sweep` line per optimisation sweep.
 
 ### global_netnondc_m
 

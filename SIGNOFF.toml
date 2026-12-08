@@ -16,13 +16,13 @@ default-branch = "main"
 undeclared = "baseline"
 
 [[annotations]]
-path = ["scr/couplinghf.m", "scr/couplingm.m"]
+path = ["src/couplinghf.m", "src/couplingm.m"]
 AI-Generation = "G0"
 Human-Review = "H2"
 Reviewed-by = ["Simone Neifeld"]
 
 [[annotations]]
-path = "scr/setup_network_topology.m"
+path = "src/setup_network_topology.m"
 AI-Generation = "G0"
 Human-Review = "H2"
 Reviewed-by = ["Simone Neifeld"]

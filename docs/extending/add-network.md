@@ -1,6 +1,6 @@
 # Adding a network
 
-A network topology is a numbered branch in `scr/setup_network_topology.m`. To add one, add an `elseif` branch with a new example ID and describe the edges, nodes and boundary states in the same form as the built-in examples.
+A network topology is a numbered branch in `src/setup_network_topology.m`. To add one, add an `elseif` branch with a new example ID and describe the edges, nodes and boundary states in the same form as the built-in examples.
 
 All three solvers call `setup_network_topology(example)` and accept any ID that the function knows. You do not need to change the solvers. The coupling functions and the macroscopic solvers do expect a particular structure, so a new network has to follow the rules on this page.
 
@@ -23,7 +23,7 @@ Each branch sets the six return values of `setup_network_topology`:
 
 1. **Choose a new ID.** Use a number that is not yet taken, for example `6`. Do not use `0`. The solvers and coupling functions treat `example == 0` as the special two-edge case. Any other value uses the general three-edge branch.
 
-2. **Add the branch** before the final `else` in `scr/setup_network_topology.m`.
+2. **Add the branch** before the final `else` in `src/setup_network_topology.m`.
 
 3. **Number the edges and nodes.** Each edge must have a fixed orientation:
     - An **inner edge** connects two nodes. List it in `iE` at both nodes. Give it `sign = 1` at the node where it starts and `sign = -1` at the node where it ends. Its `ad` entry at each node must be the index of the other node.

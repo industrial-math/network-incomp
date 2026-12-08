@@ -19,7 +19,7 @@ function global_netnondc_hf(example, tau, t_end, nx_inner, nv)
 %     nv        - number of velocity cells on [-8, 8] (default: 500)
 %
 %   Output:
-%     The results are saved to Data/min_non_hfex<...>testB.mat.
+%     The results are saved to Data/min_non_hfex<...>.mat.
 %
 %   Dependencies: setup_network_topology.m, couplinghf.m
 
@@ -312,7 +312,7 @@ for n = 1:round(t_end/dt_incomp)
 end
 
 % Save results
-dataname = "Data/min_non_hfex" + example + "t" + t_end +"tau" + tau+ "nx" + nx_inner+ "nv" + nv + "testB.mat";
+dataname = "Data/min_non_hfex" + example + "t" + t_end +"tau" + tau+ "nx" + nx_inner+ "nv" + nv + ".mat";
 save(dataname, "example", "tau", "t_end", "nx_inner", "nv", "rhoI", "uI", "pI", "z", "rhoB", "uB", "pB");
 end
 

@@ -4,12 +4,12 @@ The four solvers write their results as MATLAB `.mat` files into the `Data/` fol
 
 ## The `Data/` folder
 
-All `save` calls in the solvers use paths that start with `Data/`, for example `"Data/non_kinex" + ...`. These paths are relative, so they resolve against MATLAB's current folder. The repository provides the folder as `scr/Data/`, which contains only a placeholder file named `dummy` so that the folder exists in the repository.
+All `save` calls in the solvers use paths that start with `Data/`, for example `"Data/non_kinex" + ...`. These paths are relative, so they resolve against MATLAB's current folder. The repository provides the folder as `src/Data/`, which contains only a placeholder file named `dummy` so that the folder exists in the repository.
 
-Run the solvers with `scr/` as the current MATLAB folder:
+Run the solvers with `src/` as the current MATLAB folder:
 
 ```matlab
-cd path/to/network-incomp/scr
+cd path/to/network-incomp/src
 ```
 
 !!! warning
@@ -21,7 +21,7 @@ cd path/to/network-incomp/scr
 |---|---|---|
 | [`kinetic_net_non`](../usage/kinetic-net-non.md) | `Data/non_kinex<example>t<t_end>eps<epsilon>tau<tau>nx<nx_inner>nv<nv>.mat` | at the end of the run, and as a checkpoint during the run |
 | [`kinetic_net_non`](../usage/kinetic-net-non.md) (temporary) | `Data/tempnon_kinex<example>t<t_end>eps<epsilon>tau<tau>nx<nx_inner>nv<nv>.mat` | briefly at each checkpoint, then renamed |
-| [`global_netnondc_hf`](../usage/global-netnondc-hf.md) | `Data/min_non_hfex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>testB.mat` | at the end of the run |
+| [`global_netnondc_hf`](../usage/global-netnondc-hf.md) | `Data/min_non_hfex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` | at the end of the run |
 | [`global_netnondc_m`](../usage/global-netnondc-m.md) | `Data/min_non_mex<example>t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` | at the end of the run |
 | `ex0_netnondc_hf` | `Data/non_hfex0t<t_end>tau<tau>nx<nx_inner>nv<nv>.mat` | at the end of the run |
 
@@ -31,7 +31,7 @@ Each file name is built by concatenating MATLAB strings with the numeric input a
 
 ```matlab
 global_netnondc_hf(1, 0.1, 1, 100)
-% writes Data/min_non_hfex1t1tau0.1nx100nv500testB.mat
+% writes Data/min_non_hfex1t1tau0.1nx100nv500.mat
 ```
 
 The default `nv = 500` also appears in the name when you do not pass `nv`.
@@ -48,7 +48,7 @@ All field arrays have one row per grid cell including ghost cells and one column
 To keep only the inner cells of an edge, index rows `2:end-1`:
 
 ```matlab
-S = load("Data/min_non_hfex1t1tau0.1nx100nv500testB.mat");
+S = load("Data/min_non_hfex1t1tau0.1nx100nv500.mat");
 size(S.rhoI)                 % [nx_inner + 2, nE]
 rho_edge1 = S.rhoI(2:end-1, 1);
 ```
@@ -93,7 +93,7 @@ end
 !!! note
     While a kinetic run is in progress, `Data/non_kinex...mat` holds the latest checkpoint. When the run finishes, the final save replaces it.
 
-## Macroscopic solvers: `min_non_hfex...testB.mat` and `min_non_mex...mat`
+## Macroscopic solvers: `min_non_hfex...mat` and `min_non_mex...mat`
 
 `global_netnondc_hf` and `global_netnondc_m` store the same set of variables. They differ only in the file name and in how the coupled values were computed. See [Coupling conditions](../concepts/coupling-conditions.md).
 

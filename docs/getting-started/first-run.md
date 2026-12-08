@@ -2,7 +2,7 @@
 
 This walkthrough runs the half-moment macroscopic solver and the kinetic reference solver on the same small network, then loads both result files and plots the densities edge by edge.
 
-It assumes MATLAB is set up as described in [Getting started](index.md) and that the working directory is `scr/`. All solvers write their results to `Data/` relative to the working directory.
+It assumes MATLAB is set up as described in [Getting started](index.md) and that the working directory is `src/`. All solvers write their results to `Data/` relative to the working directory.
 
 ## The network used here
 
@@ -60,7 +60,7 @@ After the sweeps, the solver runs the time loop with time step `dt = dx`, so thi
 The result is written to:
 
 ```text
-Data/min_non_hfex1t0.5tau1nx50nv500testB.mat
+Data/min_non_hfex1t0.5tau1nx50nv500.mat
 ```
 
 More details on the method are in [Schwarz iteration and Robin parameters](../concepts/domain-decomposition.md).
@@ -94,7 +94,7 @@ Each file name is built by concatenating the arguments, so it is safest to rebui
 
 ```matlab
 nv = 500;
-hf_file  = "Data/min_non_hfex" + example + "t" + t_end + "tau" + tau + "nx" + nx_inner + "nv" + nv + "testB.mat";
+hf_file  = "Data/min_non_hfex" + example + "t" + t_end + "tau" + tau + "nx" + nx_inner + "nv" + nv + ".mat";
 kin_file = "Data/non_kinex" + example + "t" + t_end + "eps" + epsilon + "tau" + tau + "nx" + nx_inner + "nv" + nv + ".mat";
 
 hf  = load(hf_file);

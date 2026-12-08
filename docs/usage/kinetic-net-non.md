@@ -21,7 +21,7 @@ At the nodes, kinetic coupling conditions connect the edges. At the exterior edg
 kinetic_net_non(example, epsilon, tau, t_end, nx_inner, nv)
 ```
 
-The function returns no output arguments. All results are written to a file in `Data/`, so run it from the `scr/` folder (see [Getting started](../getting-started/index.md)).
+The function returns no output arguments. All results are written to a file in `Data/`, so run it from the `src/` folder (see [Getting started](../getting-started/index.md)).
 
 ## Arguments
 

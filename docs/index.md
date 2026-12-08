@@ -18,7 +18,7 @@ Macroscopic level
 
 The kinetic solver gives reference values. The macroscopic solvers compute the limit equations, so you can compare their results with the reference.
 
-All code is in the `scr/` folder. Results are written as `.mat` files to `scr/Data/`.
+All code is in the `src/` folder. Results are written as `.mat` files to `src/Data/`.
 
 ## Entry-point functions
 
@@ -27,7 +27,7 @@ There are four solvers. Each one is a MATLAB function that you call with the net
 | Function | Solves | Node coupling | Output file in `Data/` |
 |---|---|---|---|
 | `kinetic_net_non(example, epsilon, tau, t_end, nx_inner, nv)` | Kinetic BGK model (reference) | Kinetic coupling conditions | `non_kinex<...>.mat` |
-| `global_netnondc_hf(example, tau, t_end, nx_inner, nv)` | Diffusion limit | Half-range moments of order 0, 1 and 2 (`couplinghf.m`) | `min_non_hfex<...>testB.mat` |
+| `global_netnondc_hf(example, tau, t_end, nx_inner, nv)` | Diffusion limit | Half-range moments of order 0, 1 and 2 (`couplinghf.m`) | `min_non_hfex<...>.mat` |
 | `global_netnondc_m(example, tau, t_end, nx_inner, nv)` | Diffusion limit | Maxwellian node conditions, half-range moments of order 1 and 2 (`couplingm.m`) | `min_non_mex<...>.mat` |
 | `ex0_netnondc_hf(tau, t_end, nx_inner, nv)` | Diffusion limit, example 0 only | `couplinghf.m` (case 0) | `non_hfex0<...>.mat` |
 

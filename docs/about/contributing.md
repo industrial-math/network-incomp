@@ -63,8 +63,8 @@ The current declarations are:
 | Paths | AI-Generation | Human-Review | AI-Review | Assisted-by | Reviewed-by |
 |---|---|---|---|---|---|
 | `**` (all files, default) | G1 | H2 | A0 | Gemini 3.1 Pro | Simone Neifeld |
-| `scr/couplinghf.m`, `scr/couplingm.m` | G0 | H2 | A0 | — | Simone Neifeld |
-| `scr/setup_network_topology.m` | G0 | H2 | A0 | — | Simone Neifeld |
+| `src/couplinghf.m`, `src/couplingm.m` | G0 | H2 | A0 | — | Simone Neifeld |
+| `src/setup_network_topology.m` | G0 | H2 | A0 | — | Simone Neifeld |
 
 The header comments of the MATLAB files state the same thing in words. `couplinghf.m`, `couplingm.m` and `setup_network_topology.m` say they were written without any help of AI. The three solvers `kinetic_net_non.m`, `global_netnondc_hf.m` and `global_netnondc_m.m` say they were written by Simone Neifeld and that AI was used to improve efficiency and to write documentation and comments. `ex0_netnondc_hf.m` says it was written by Simone Neifeld and that AI was used to fix errors and to write documentation and comments. It has no annotation of its own, so it falls under the default `**` annotation (G1/H2/A0).
 
