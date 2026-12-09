@@ -1,0 +1,58 @@
+# An independent AI review, recorded by 'aisignoff attest'. The review folder keeps it as it is:
+# a later review goes into a new file.
+
+[[attestations]]
+path = "src/Data/dummy"
+blob = "8b137891791fe96927ad78e64b0aad7bded08bdc"
+AI-Review = "A1"
+AI-Reviewed-by = ["Claude Sonnet 5.5 (Anthropic), new session without the generating conversation, quick review requested in https://github.com/industrial-math/network-incomp/issues/34"]
+AI-Review-Findings = "none"
+
+[[attestations]]
+path = "src/couplingm.m"
+blob = "5ff0518a3e061c1b6301b957f19815bcd2a6b03d"
+AI-Review = "A1"
+AI-Reviewed-by = ["Claude Sonnet 5.5 (Anthropic), new session without the generating conversation, quick review requested in https://github.com/industrial-math/network-incomp/issues/34"]
+AI-Review-Findings = "none"
+
+[[attestations]]
+path = "src/ex0_netnondc_hf.m"
+blob = "d583021b110ae1d36f27a23fd092769518f581d2"
+AI-Review = "A1"
+AI-Reviewed-by = ["Claude Sonnet 5.5 (Anthropic), new session without the generating conversation, quick review requested in https://github.com/industrial-math/network-incomp/issues/34"]
+AI-Review-Findings = "none"
+
+[[attestations]]
+path = "src/setup_network_topology.m"
+blob = "0d2a04b42448e9fa71d8d7a1d5c00991e48c74ff"
+AI-Review = "A1"
+AI-Reviewed-by = ["Claude Sonnet 5.5 (Anthropic), new session without the generating conversation, quick review requested in https://github.com/industrial-math/network-incomp/issues/34"]
+AI-Review-Findings = "none"
+
+[[attestations]]
+path = "src/couplinghf.m"
+blob = "f7c0cc638f1798ef5871cb1e4519db496f574291"
+AI-Review = "A1"
+AI-Reviewed-by = ["Claude Sonnet 5.5 (Anthropic), new session without the generating conversation, quick review requested in https://github.com/industrial-math/network-incomp/issues/34"]
+AI-Review-Findings = "major"
+
+[[attestations]]
+path = "src/global_netnondc_hf.m"
+blob = "0cf7025675620dd5ef243e97b10eb71027ed0db5"
+AI-Review = "A1"
+AI-Reviewed-by = ["Claude Sonnet 5.5 (Anthropic), new session without the generating conversation, quick review requested in https://github.com/industrial-math/network-incomp/issues/34"]
+AI-Review-Findings = "major"
+
+[[attestations]]
+path = "src/global_netnondc_m.m"
+blob = "d220d74df4c43a14bf704d94ac5e65b438dc8b8f"
+AI-Review = "A1"
+AI-Reviewed-by = ["Claude Sonnet 5.5 (Anthropic), new session without the generating conversation, quick review requested in https://github.com/industrial-math/network-incomp/issues/34"]
+AI-Review-Findings = "trivial"
+
+[[attestations]]
+path = "src/kinetic_net_non.m"
+blob = "aae5820fd5cdbb0b3daa19794ec4ee6ccf5b9db6"
+AI-Review = "A1"
+AI-Reviewed-by = ["Claude Sonnet 5.5 (Anthropic), new session without the generating conversation, quick review requested in https://github.com/industrial-math/network-incomp/issues/34"]
+AI-Review-Findings = "minor"
