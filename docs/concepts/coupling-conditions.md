@@ -145,7 +145,7 @@ The row count works out as follows:
 - `couplinghf`: `3*nN + 3*(exterior ends) + 2*(inner edges) = 4*nE`
 - `couplingm`: `3*nN + 2*(exterior ends) + 1*(inner edges) = 3*nE`
 
-These counts only match if the `ad` entries of the network are consistent (see [Adding a network](../extending/add-network.md)).
+These counts only match if every node has exactly three edges and the `ad` entries of the network are consistent (see [Adding a network](../extending/add-network.md)). Both coupling functions check the count before solving and stop with an error (`rowCount`) if it does not match. They warn (`illConditioned`) if the matrix is close to singular.
 
 ### Solving
 
@@ -161,7 +161,7 @@ Example 0 has two edges that both start at a single node (see [Network examples]
 - Row 8: `S_1 - S_2 + del1 (q_1 + q_2) = 0`.
 - The system is solved with `linsolve`.
 
-This branch reads three rows from `g`, so it expects the `[rho1; u1; p1]` layout. It is called through `couplinghf` by `kinetic_net_non` and `ex0_netnondc_hf`. `global_netnondc_hf` and `global_netnondc_m` support only `example > 0`.
+This branch reads three rows from `g`, so it expects the `[rho1; u1; p1]` layout. It is called through `couplinghf` by `kinetic_net_non` and `ex0_netnondc_hf`. `global_netnondc_hf` and `global_netnondc_m` require exactly three edges per node and stop with an error for example 0.
 
 ## Kinetic node rule
 

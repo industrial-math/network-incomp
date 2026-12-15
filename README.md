@@ -31,7 +31,7 @@ All code is in [`src/`](src/). Each solver is a MATLAB function without return v
 | `ex0_netnondc_hf(tau, t_end, nx_inner, nv)` | Diffusion limit, example 0 only | `couplinghf.m` (case 0) | `Data/non_hfex0<...>.mat` |
 
 - `nv` is optional in all solvers and defaults to 500 velocity cells on [-8, 8].
-- `example` selects one of the six built-in networks (0 to 5) in `setup_network_topology.m`. `global_netnondc_hf` and `global_netnondc_m` support only `example > 0` (junctions of three edges); example 0 (two edges at one node) is handled by `kinetic_net_non` and `ex0_netnondc_hf`.
+- `example` selects one of the six built-in networks (0 to 5) in `setup_network_topology.m`. `global_netnondc_hf` and `global_netnondc_m` accept only networks in which **every node has exactly three edges** (examples 1 to 5). They check this at the start and stop with an error otherwise. Example 0 (two edges at one node) is handled by `kinetic_net_non` and `ex0_netnondc_hf`.
 - `kinetic_net_non` is deliberately simple, so that it gives accurate reference values. Its time step is proportional to `epsilon*dx`, so it is slow for small `epsilon`. It writes a checkpoint every 10 minutes of wall-clock time.
 
 ```text

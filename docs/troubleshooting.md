@@ -111,7 +111,13 @@ All three solvers call `setup_network_topology` first, so this error appears rig
 
 Example 0 is a single node joining two edges. The headers of `global_netnondc_hf` and `global_netnondc_m` state that only `example > 0` (junctions of three edges) is supported and that example 0 has its own solver. That solver is `ex0_netnondc_hf(tau, t_end, nx_inner, nv)`.
 
-The macroscopic solvers do not check this argument. A call with `example = 0` is not rejected at the start, but these solvers are not meant to handle it. For example, the nodal constants `Cij` are set up for three edges per node. Use example 0 with `kinetic_net_non` or `ex0_netnondc_hf`.
+The macroscopic solvers accept only networks in which every node has exactly three edges. Right after `setup_network_topology` they check every node and stop with an error such as
+
+```text
+Node 1 of example 0 has 2 edges. global_netnondc_hf supports only nodes with exactly three edges.
+```
+
+(identifier `global_netnondc_hf:notThreeEdges` or `global_netnondc_m:notThreeEdges`). Use example 0 with `kinetic_net_non` or `ex0_netnondc_hf`. For your own network, give every node exactly three edges, see [Adding a network](extending/add-network.md).
 
 ## Alpha sweeps do not converge
 

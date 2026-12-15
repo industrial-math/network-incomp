@@ -47,7 +47,7 @@ Each node `N{iN}` has three row vectors of equal length, with one entry per edge
 Because of this layout, an inner edge appears in exactly two nodes: with `sign = +1` at the node where it starts and `sign = -1` at the node where it ends, and with each node's index in the other's `ad` entry. An edge with an exterior end appears in exactly one node, with `ad = 0`.
 
 !!! note "Edges per node"
-    The coupling functions `couplinghf.m` and `couplingm.m` build their equations by the position of an edge within `N{iN}.iE` and handle positions 1, 2 and 3. The macroscopic solvers also store nodal constants in 3 x 3 arrays. All built-in networks with more than two edges use exactly three edges per node. Example 0 is the two-edge case and has its own branches in the coupling functions. See [Coupling conditions](coupling-conditions.md).
+    The coupling functions `couplinghf.m` and `couplingm.m` build their equations by the position of an edge within `N{iN}.iE` and handle positions 1, 2 and 3. The macroscopic solvers also store nodal constants in 3 x 3 arrays. The macroscopic solvers therefore require exactly three edges per node and stop with an error otherwise. All built-in networks with more than two edges use exactly three edges per node. Example 0 is the two-edge case and has its own branches in the coupling functions. See [Coupling conditions](coupling-conditions.md).
 
 ## Worked example
 

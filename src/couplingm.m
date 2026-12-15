@@ -90,6 +90,17 @@ switch example
                 end
             end
         end
+        % Rows: 3 per node, 2 per exterior edge end and 1 dummy row per inner
+        % edge, filled from the end of A. With exactly three edges per node this
+        % is 3*nE, so the groups neither overlap nor leave empty rows.
+        if nN*3 + k*2 + j ~= nE*3
+            error('couplingm:rowCount', ...
+                  'Coupling system has %d equations for %d unknowns. Every node must have exactly three edges.', ...
+                  nN*3 + k*2 + j, nE*3);
+        end
+        if rcond(A) < 1e-12
+            warning('couplingm:illConditioned', 'Coupling matrix is close to singular (rcond = %.1e).', rcond(A));
+        end
         % Solve linear system
         m = linsolve(A, b);
 

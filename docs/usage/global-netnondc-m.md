@@ -35,7 +35,7 @@ All arguments must be scalar doubles.
 
 | Argument | Meaning |
 |---|---|
-| `example` | ID of the network topology, see [Network examples](../reference/examples.md). Only `example > 0` is supported (junctions of three edges). |
+| `example` | ID of the network topology, see [Network examples](../reference/examples.md). Every node must have exactly three edges (examples 1 to 5); the solver stops with an error otherwise. |
 | `tau` | Diffusion coefficient. |
 | `t_end` | Final time. The solver takes `round(t_end/dt)` steps with `dt = dx`. |
 | `nx_inner` | Number of inner grid cells per edge. Every edge is the interval [0, 1], so `dx = 1/nx_inner`. Each edge end also gets one ghost cell. |
