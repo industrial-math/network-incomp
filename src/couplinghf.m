@@ -90,8 +90,19 @@ switch example
                 end
             end
         end
+        % Rows: 3 per node, 3 per exterior edge end and 2 dummy rows per inner
+        % edge, filled from the end of A. With exactly three edges per node this
+        % is 4*nE, so the groups neither overlap nor leave empty rows.
+        if nN*3 + k*3 + j*2 ~= nE*4
+            error('couplinghf:rowCount', ...
+                  'Coupling system has %d equations for %d unknowns. Every node must have exactly three edges.', ...
+                  nN*3 + k*3 + j*2, nE*4);
+        end
+        if rcond(A) < 1e-12
+            warning('couplinghf:illConditioned', 'Coupling matrix is close to singular (rcond = %.1e).', rcond(A));
+        end
         m = A \ b;
-        
+
         % Return coupled variables
         p   = m(1:nE)';
         u   = m(nE+1 : 2*nE)';

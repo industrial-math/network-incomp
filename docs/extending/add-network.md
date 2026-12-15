@@ -91,7 +91,7 @@ For an inner edge, the end node overwrites the `x = 1` value with the initial st
 !!! warning "Exactly three edges per node"
     The general branch of `couplinghf.m` and `couplingm.m` writes three node equations per node. It handles edge positions 1, 2 and 3 in `N{iN}.iE` in a `switch ie` statement with `case 1`, `case 2` and `case 3`. A fourth edge at a node gets no node equations.
 
-    In `global_netnondc_hf.m` and `global_netnondc_m.m`, the coupling constants are stored in `Cij = zeros(3, 3, nN)`. Each node fills a 3 × 3 block. The solver headers state that only junctions of three edges are supported for `example > 0`. The kinetic solver uses the equal-split matrix `C3 = (ones(3) - eye(3)) / 2`.
+    In `global_netnondc_hf.m` and `global_netnondc_m.m`, the coupling constants are stored in `Cij = zeros(3, 3, nN)`. Each node fills a 3 × 3 block. Both solvers check at the start that every node has exactly three edges and stop with an error (`notThreeEdges`) otherwise. The coupling functions also stop if the number of equations does not match the number of unknowns. The kinetic solver uses the equal-split matrix `C3 = (ones(3) - eye(3)) / 2`.
 
     Give every node exactly three edges.
 
@@ -103,7 +103,7 @@ For an inner edge, the end node overwrites the `x = 1` value with the initial st
     - every exterior edge appears exactly once, and
     - every inner edge appears exactly twice, once with `sign = 1` and once with `sign = -1`.
 
-    The system has `4*nE` unknowns in `couplinghf` and `3*nE` in `couplingm`. If an `ad` or `sign` entry is wrong, the number of equations no longer matches the number of unknowns, and the solve fails or gives wrong coupling values. The code does not check the topology for you.
+    The system has `4*nE` unknowns in `couplinghf` and `3*nE` in `couplingm`. If an `ad` or `sign` entry is wrong, the number of equations no longer matches the number of unknowns, and the coupling function stops with an error (`couplinghf:rowCount` or `couplingm:rowCount`). The count can still match with a wrong `ad` entry, so check the topology by hand as well; a nearly singular coupling matrix gives an `illConditioned` warning.
 
 !!! note "Unknown IDs"
     An ID without a branch reaches the final `else` and stops with `error('Unknown example. ...')`. If you forget to add your ID to that message, the error still triggers correctly but lists the wrong choices.

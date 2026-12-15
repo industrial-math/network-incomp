@@ -43,8 +43,8 @@ flowchart LR
 
 To compare the models, run them on the same network with the same `example`, `tau`, `t_end`, `nx_inner` and `nv`. The macroscopic solvers have no `epsilon` argument. [First run](../getting-started/first-run.md) walks through such a comparison.
 
-!!! warning "Macroscopic solvers: only `example > 0`"
-    The headers of `global_netnondc_hf` and `global_netnondc_m` state that only `example > 0` is supported, which are the networks with junctions of three edges. Example 0, which has two edges, is not supported by these solvers, and the functions do not check this. use `kinetic_net_non` or `ex0_netnondc_hf` for example 0. See [Network examples](../reference/examples.md).
+!!! warning "Macroscopic solvers: exactly three edges per node"
+    `global_netnondc_hf` and `global_netnondc_m` accept only networks in which every node has exactly three edges (examples 1 to 5). They check this at the start and stop with an error otherwise. Example 0, which has two edges, is therefore rejected: use `kinetic_net_non` or `ex0_netnondc_hf` for example 0. See [Network examples](../reference/examples.md).
 
 ## Comparison of inputs and outputs
 

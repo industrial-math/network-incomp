@@ -31,7 +31,7 @@ All arguments are scalar doubles (`(1,1) double` in the `arguments` block).
 
 | Argument | Meaning | Default |
 |---|---|---|
-| `example` | ID of the network topology, see [Network examples](../reference/examples.md). Only `example > 0` is supported (junctions of three edges). | required |
+| `example` | ID of the network topology, see [Network examples](../reference/examples.md). Every node must have exactly three edges (examples 1 to 5); the solver stops with an error otherwise. | required |
 | `tau` | Diffusion coefficient. | required |
 | `t_end` | Final time. | required |
 | `nx_inner` | Number of inner grid cells per edge. Every edge is the interval [0, 1]. | required |

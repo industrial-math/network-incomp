@@ -1,5 +1,5 @@
 function global_netnondc_m(example, tau, t_end, nx_inner, nv)
-% This code was written by Simone Neifeld. AI was used to improve effiency and write doumentation and comments for the code.
+% This code was written by Simone Neifeld. AI was used to improve efficiency and write documentation and comments for the code.
 %GLOBAL_NETNONDC_M  Diffusion limit of a linear kinetic model on a network
 %   with Maxwellian boundary conditions at the nodes.
 %
@@ -12,8 +12,9 @@ function global_netnondc_m(example, tau, t_end, nx_inner, nv)
 %
 %   Inputs:
 %     example   - ID of the network topology (see setup_network_topology)
-%                 Only example > 0 is supported (junctions of three edges);
-%                 example 0 has its own solver.
+%                 Every node must have exactly three edges (examples
+%                 1-5); the function stops with an error otherwise.
+%                 Example 0 (two edges) has its own solver.
 %     tau       - diffusion coefficient
 %     t_end     - final time
 %     nx_inner  - number of inner grid cells per edge (edges are [0,1])
@@ -39,6 +40,20 @@ a = sqrt(3);                               % sound speed
 % N{iN}.iE   : edges attached to node iN
 % N{iN}.sign : -1 if the edge ends at the node (x = 1), +1 if it starts there (x = 0)
 % N{iN}.ad   : 0 for exterior (boundary) edges, > 0 for inner edges
+
+% Only nodes with exactly three edges are supported: Cij is 3 x 3 per node,
+% the coupling conditions handle edge positions 1 to 3 at a node, and the
+% Robin data of an edge comes from its two neighbouring edges. Stop here for
+% any other network instead of computing a wrong result (example 0, two
+% edges at one node, has its own solver ex0_netnondc_hf).
+for iN = 1:nN
+    n_edges = numel(N{iN}.iE);
+    if n_edges ~= 3 || numel(N{iN}.sign) ~= 3 || numel(N{iN}.ad) ~= 3
+        error('global_netnondc_m:notThreeEdges', ...
+              ['Node %d of example %d has %d edges. global_netnondc_m supports only ' ...
+               'nodes with exactly three edges.'], iN, example, n_edges);
+    end
+end
 
 % Spatial discretization (one ghost cell at each edge end)
 x_L = 0;
@@ -233,7 +248,7 @@ end
 
 % Constant terms of the nodal coupling conditions
 C = zeros(nN, 1);
-Cij = zeros(3, 3, nN);
+Cij = zeros(3, 3, nN);   % 3 x 3: exactly three edges per node (checked above)
 for iN = 1:nN
     sign_uI = N{iN}.sign .* uI(1, N{iN}.iE);
     pI_val  = pI(1, N{iN}.iE);

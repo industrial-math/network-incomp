@@ -95,7 +95,7 @@ Cij(:,:,iN) = 3 * (sign_uI' - sign_uI) + delta_2 * (pI_val' - pI_val);
 ```
 
 !!! note
-    `Cij` is allocated as a 3 × 3 array per node. The scheme therefore assumes at most three edges per node, which matches the built-in examples with `example > 0`.
+    `Cij` is allocated as a 3 × 3 array per node, and the Robin data of an edge is built from its two neighbouring edges. The scheme therefore requires exactly three edges per node, which matches the built-in examples with `example > 0`. The solvers check this at the start and stop with an error for any other node.
 
 ## Choosing the Robin parameters
 
